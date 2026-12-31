@@ -1,6 +1,6 @@
 'use strict';
 // An isolated cache for this Pages project's scope. No worker access to user records.
-const VERSION='web-1.3.0',BASE=new URL(self.registration.scope);
+const VERSION='web-1.3.2',BASE=new URL(self.registration.scope);
 const PREFIX='pm-master-helper-'+encodeURIComponent(BASE.pathname)+'-';
 const CACHE=PREFIX+VERSION;
 const FILES=['./','./index.html','./master-helper.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
