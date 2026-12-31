@@ -2,8 +2,17 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JmFW3MdgCKx9gbles7kQbAG4aQs7eG8eJRVuc2noJ0M='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#111923">
+<meta name="apple-mobile-web-app-title" content="Мастер">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
 <title>Помощник Мастера</title>
 <style>
 :root{--bg:#f4f5f7;--card:#fff;--tx:#1b1f24;--mu:#6b7480;--ln:#e3e6ea;--ac:#1f6feb;--bad:#d92d20;--warn:#d98a00;--ok:#1a9a50;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
@@ -27,15 +36,76 @@ nav button{flex:1;border:0;border-radius:0;background:none;font-size:11px;color:
 nav button.on{color:var(--ac);font-weight:700}nav span{display:block;font-size:20px}
 .seg{display:flex;gap:4px;overflow-x:auto}.seg button{flex:1;white-space:nowrap}.seg .on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .hint{border-left:4px solid var(--ac)}h2{font-size:16px;margin:14px 4px 4px}
-.done{text-decoration:line-through;color:var(--mu)}.top{display:flex;justify-content:space-between;align-items:center}.dl{display:block;font-size:13px;color:var(--mu);margin-top:4px}.dl input,.dl select{width:auto;padding:5px 8px;margin:2px 6px 2px 0;color:var(--tx)}.pr{flex-wrap:wrap}.pr .m{flex:1 1 100%}.pr .r{margin-left:auto}.sw{overflow-x:auto;border:1px solid var(--ln);border-radius:8px}.st{border-collapse:separate;border-spacing:0;font-size:12px;background:var(--card)}.st th,.st td{padding:2px;text-align:center;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln)}.st .sn{position:sticky;left:0;background:var(--card);min-width:86px;text-align:left;padding:4px 6px;white-space:nowrap;z-index:1}.st .we{color:var(--bad)}.st .tdy{background:var(--ac);color:#fff}.sc{width:38px;height:34px;line-height:34px;font-weight:700;position:relative;cursor:pointer}.sc i{position:absolute;top:-1px;right:2px;font-style:normal;color:#d92d20;font-size:9px;line-height:12px}.sheet{position:fixed;left:0;right:0;bottom:calc(54px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:2px solid var(--ac);padding:10px 12px;z-index:5}nav button{font-size:10px;padding:8px 0;position:relative}nav{z-index:10;box-shadow:0 -6px 16px rgba(0,0,0,.2);border-top:2px solid var(--ac);background:#e6eef9}nav button.on{background:rgba(31,111,235,.14);border-radius:10px}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav{background:#262e39}}.nm{width:100%;border:0;border-bottom:1px dashed var(--ln);background:transparent;padding:2px 0;margin:0;font-weight:700;font-size:inherit;border-radius:0}.st .nm{font-size:12px;width:84px;min-width:80px}textarea.nm{resize:none;overflow:hidden;line-height:1.25;display:block;min-height:0;font-family:inherit}.pl{display:flex;gap:8px;border-bottom:1px solid var(--ln);padding:4px 0}.pl-t{width:52px;flex:none;color:var(--mu);font-size:13px;padding-top:8px}.pl-c{flex:1;min-width:0}.pt{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--ln);border-left:4px solid var(--ac);border-radius:8px;padding:4px 6px;margin:3px 0}.pt span{flex:1;min-width:0;word-break:break-word}.pt.dn span{text-decoration:line-through;color:var(--mu)}.pl-e{height:36px;cursor:pointer;display:flex;align-items:center;color:var(--mu);opacity:.55}.pl-e::after{content:'+';font-size:20px;padding-left:6px}.sc b.hr{position:absolute;bottom:0;right:2px;font-size:9px;line-height:11px;font-weight:700;opacity:.8}.st .tdc{background:rgba(31,111,235,.10)}.pe{display:flex;gap:6px;align-items:center;margin:3px 0}.pe input{margin:0;flex:1;min-width:0}.pe select{margin:0}.bd.y{background:#f5b800;color:#222;left:calc(50% - 20px)}.bd.y:only-of-type{left:calc(50% + 4px)}.pt.mv{outline:2px solid var(--ac);background:rgba(31,111,235,.12)}.pl-e.mvt{opacity:1;color:var(--ac);font-weight:600;border:1px dashed var(--ac);border-radius:8px;justify-content:center}.pl-e.mvt::after{content:''}.dh{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;padding:10px 10px;margin:-10px 0 -10px -6px;font-size:22px;line-height:1;color:var(--mu)}.row.shift{transition:transform .15s}.row.drag{position:relative;z-index:6;box-shadow:0 10px 24px rgba(0,0,0,.28);transition:none;opacity:.97}.bd{position:absolute;top:3px;left:calc(50% + 4px);min-width:16px;height:16px;border-radius:8px;background:var(--bad);color:#fff;font-size:10px;line-height:16px;font-style:normal;font-weight:700;padding:0 4px}header{position:relative}#gear{position:absolute;right:12px;top:10px;font-size:20px;line-height:1;padding:6px 10px;border-radius:10px}
+.done{text-decoration:line-through;color:var(--mu)}.top{display:flex;justify-content:space-between;align-items:center}.dl{display:block;font-size:13px;color:var(--mu);margin-top:4px}.dl input,.dl select{width:auto;padding:5px 8px;margin:2px 6px 2px 0;color:var(--tx)}.pr{flex-wrap:wrap}.pr .m{flex:1 1 100%}.pr .r{margin-left:auto}.sw{overflow-x:auto;border:1px solid var(--ln);border-radius:8px}.st{border-collapse:separate;border-spacing:0;font-size:12px;background:var(--card)}.st th,.st td{padding:2px;text-align:center;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln)}.st .sn{position:sticky;left:0;background:var(--card);min-width:86px;text-align:left;padding:4px 6px;white-space:nowrap;z-index:1}.st .we{color:var(--bad)}.st .tdy{background:var(--ac);color:#fff}.sc{width:38px;height:34px;line-height:34px;font-weight:700;position:relative;cursor:pointer}.sc i{position:absolute;top:-1px;right:2px;font-style:normal;color:#d92d20;font-size:9px;line-height:12px}.sheet{position:fixed;left:0;right:0;bottom:calc(54px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:2px solid var(--ac);padding:10px 12px;z-index:5}nav button{font-size:10px;padding:8px 0;position:relative}nav{z-index:10;box-shadow:0 -6px 16px rgba(0,0,0,.2);border-top:2px solid var(--ac);background:#e6eef9}nav button.on{background:rgba(31,111,235,.14);border-radius:10px}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav{background:#262e39}}.nm{width:100%;border:0;border-bottom:1px dashed var(--ln);background:transparent;padding:2px 0;margin:0;font-weight:700;font-size:inherit;border-radius:0}.st .nm{font-size:12px;width:84px;min-width:80px}textarea.nm{resize:none;overflow:hidden;line-height:1.25;display:block;min-height:0;font-family:inherit}.pl{display:flex;gap:8px;border-bottom:1px solid var(--ln);padding:4px 0}.pl-t{width:52px;flex:none;color:var(--mu);font-size:13px;padding-top:8px}.pl-c{flex:1;min-width:0}.pt{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--ln);border-left:4px solid var(--ac);border-radius:8px;padding:4px 6px;margin:3px 0}.pt span{flex:1;min-width:0;word-break:break-word}.pt.dn span{text-decoration:line-through;color:var(--mu)}.pl-e{height:36px;cursor:pointer;display:flex;align-items:center;color:var(--mu);opacity:.55}.pl-e::after{content:'+';font-size:20px;padding-left:6px}.sc.sm{font-size:10px}.sc b.hr{position:absolute;bottom:0;right:2px;font-size:9px;line-height:11px;font-weight:700;opacity:.8}.st .tdc{background:rgba(31,111,235,.10)}.pe{display:flex;gap:6px;align-items:center;margin:3px 0}.pe input{margin:0;flex:1;min-width:0}.pe select{margin:0}.bd.y{background:#f5b800;color:#222;left:calc(50% - 20px)}.bd.y:only-of-type{left:calc(50% + 4px)}.pt.mv{outline:2px solid var(--ac);background:rgba(31,111,235,.12)}.pl-e.mvt{opacity:1;color:var(--ac);font-weight:600;border:1px dashed var(--ac);border-radius:8px;justify-content:center}.pl-e.mvt::after{content:''}.dh{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;padding:10px 10px;margin:-10px 0 -10px -6px;font-size:22px;line-height:1;color:var(--mu)}.row.shift{transition:transform .15s}.row.drag{position:relative;z-index:6;box-shadow:0 10px 24px rgba(0,0,0,.28);transition:none;opacity:.97}.bd{position:absolute;top:3px;left:calc(50% + 4px);min-width:16px;height:16px;border-radius:8px;background:var(--bad);color:#fff;font-size:10px;line-height:16px;font-style:normal;font-weight:700;padding:0 4px}header{position:relative}#gear{position:absolute;right:12px;top:10px;font-size:20px;line-height:1;padding:6px 10px;border-radius:10px}
+
+[hidden]{display:none!important}header h1{padding-right:105px}#lock-button{position:absolute;right:60px;top:10px;font-size:19px;line-height:1;padding:6px 9px;border-radius:10px}#save-state{font-size:12px;color:var(--mu);margin-top:5px;line-height:1.3}.sec-error{color:var(--bad)!important}.security-card{max-width:560px;margin:18px auto;padding:18px}.security-card h2{font-size:20px;margin-top:0}.sec-check{display:flex;align-items:center;gap:8px}.sec-check input{width:auto;margin:0}#sec-submit{margin-top:8px;width:100%}#bk-file{max-width:100%;font-size:13px}#pw-box{margin-top:10px}#bk-note{overflow-wrap:anywhere}
+
+:root{--accent-button:#164c93;--panel:#edf3fa;--nav:#eef3f8;--shadow:0 2px 9px rgba(13,40,77,.05);--focus:#bc7f00}
+:root[data-theme="dark"]{--bg:#111923;--card:#1b2633;--tx:#f3f5f8;--mu:#b0becf;--ln:#374658;--ac:#83b8ff;--bad:#ff8b82;--warn:#ffd277;--ok:#70e1a1;--panel:#25384d;--nav:#1b2633;--accent-button:#2764b0;--shadow:none;color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+body{font-size:16px;line-height:1.48}
+:root[data-text="large"] body{font-size:19px}
+:root[data-text="large"] h1{font-size:23px}
+:root[data-text="large"] h2{font-size:19px}
+:root[data-text="large"] .m small,:root[data-text="large"] small{font-size:15px}
+button,input,select{min-height:44px}
+button{cursor:pointer;line-height:1.3}
+button.p,.seg .on{background:var(--accent-button);border-color:var(--accent-button);color:white}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+nav{background:var(--nav);border-top:1px solid var(--ln);box-shadow:0 -4px 14px rgba(0,0,0,.10)}
+:root[data-theme="dark"] nav{background:var(--nav)}
+nav button.on{background:var(--panel)}
+header{padding-top:15px;padding-bottom:8px}header h1{overflow-wrap:normal}
+#lock-button,#gear{min-width:44px;min-height:44px;padding:7px;top:8px}
+#save-state{font-size:13px}
+.settings-title{font-size:25px;font-weight:750;margin:4px 0 14px;letter-spacing:-.4px}
+.settings-label{font-size:13px;letter-spacing:.04em;text-transform:uppercase;font-weight:700;color:var(--mu);margin:18px 4px 8px}
+.settings-list{border:1px solid var(--ln);border-radius:16px;background:var(--card);overflow:hidden;box-shadow:var(--shadow)}
+.setting-item{width:100%;border:0;border-bottom:1px solid var(--ln);border-radius:0;text-align:left;background:transparent;display:flex;align-items:center;gap:12px;padding:14px;min-height:78px}
+.setting-item:last-child{border-bottom:0}
+.setting-item:active{background:var(--panel)}
+.setting-icon{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:12px;background:var(--panel);font-size:23px}
+.setting-copy{flex:1;min-width:0}
+.setting-copy strong{display:block;font-size:1.05em;line-height:1.25}
+.setting-copy small{display:block;font-size:.83em;color:var(--mu);margin-top:5px;line-height:1.3}
+.setting-arrow{font-size:27px;color:var(--mu);flex:none;font-weight:400}
+.settings-card{padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+.settings-card h3,.recovery-key-card h3{font-size:1.08em;margin:0 0 8px}
+.settings-card p{margin:8px 0 14px}
+.back-link{color:var(--ac);background:none;border:0;text-align:left;padding:8px 3px;margin:0 0 8px;font-weight:650;font-size:1em}
+.full{width:100%;min-height:48px;display:block;margin:8px 0;font-weight:600;white-space:normal}
+.state-chip{display:inline-block;padding:4px 10px;border-radius:8px;font-size:.87em;font-weight:700;background:var(--panel)}
+.good{color:var(--ok)}.attention{color:var(--warn)}
+.choice-row{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.choice-row button{min-height:52px;padding:12px;text-align:left}
+.choice-row button[aria-pressed=true]{border:2px solid var(--ac);background:var(--panel);font-weight:700}
+.settings-card label,.recovery-key-card label,.security-card label{display:block;font-weight:600;margin:12px 0 3px}
+.sec-check{display:flex!important;font-weight:400!important}
+.recovery-key{font-family:monospace;font-size:1.2em;line-height:1.65;font-weight:700;color:var(--tx);background:var(--panel);padding:12px;border-radius:10px;overflow-wrap:anywhere;user-select:all;white-space:normal}
+.recovery-key-card{border:2px solid var(--warn);padding:16px}
+#bk{font-family:monospace;font-size:12px}
+#bk-file{min-height:48px}
+.secondary{color:var(--ac)}
+.settings-card .r{flex-wrap:wrap}
+.settings-card .r button{flex:1 1 130px}
+.settings-notice{margin:12px 0;color:var(--mu);font-size:.92em}
+@media(max-width:350px){header h1{font-size:17px}.setting-item{padding:12px 10px;gap:8px}.setting-icon{width:36px;height:36px}}
+
+.brand{display:flex;align-items:center;gap:8px;min-height:44px}
+.brand img{width:32px;height:32px;border-radius:8px;flex:none}
+.brand span{min-width:0;line-height:1.15}
+#web-alert-banner{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:12px;right:12px;max-width:680px;margin:auto;padding:14px;background:var(--card);border:2px solid var(--ac);border-radius:14px;box-shadow:0 6px 24px #0003;z-index:20;font-weight:650}
+@media(min-width:780px){header,main{max-width:860px;margin-inline:auto}nav{width:min(860px,100%);left:50%;right:auto;transform:translateX(-50%);border-inline:1px solid var(--ln);border-radius:14px 14px 0 0}main{padding:10px 18px}.settings-list{max-width:100%}}
+@media(max-width:350px){.brand img{width:28px;height:28px}.brand{gap:5px}}
+:root[data-text="large"] nav button{font-size:11px}
 </style>
 </head>
 <body>
-<header><h1>🛢️ Помощник Мастера</h1><button id="gear" data-a="tab" data-k="more" title="Настройки">⚙️</button></header>
-<main id="m"></main>
-<nav id="n"></nav>
+<header><h1 class="brand"><img src="./icon-192.png" width="32" height="32" alt=""><span>Помощник Мастера</span></h1><button id="lock-button" data-a="lock" title="Заблокировать" aria-label="Заблокировать" hidden>🔒</button><button id="gear" data-a="tab" data-k="more" title="Настройки" aria-label="Настройки" hidden>⚙️</button><div id="save-state" role="status" aria-live="polite"></div></header>
+<div id="web-alert-banner" hidden aria-live="polite"></div><main id="m"></main>
+<nav id="n" hidden></nav>
 <script>
-const DAY=864e5,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DAY=864e5,esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const parse=s=>{const[a,b,c]=s.split('-');return new Date(a,b-1,c)};
@@ -49,17 +119,362 @@ const KINDS={
 const FR={1:'каждую смену',7:'раз в неделю',14:'раз в 2 нед.',30:'раз в месяц',90:'раз в 3 мес.',180:'раз в 6 мес.',365:'раз в год',730:'раз в 2 года'};
 const NM=['Иванов А.','Петров С.','Сидоров В.','Козлов Д.','Новиков М.'];
 function addPeople(s){s.briefs.forEach((b,x)=>{if(!b.people)b.people=NM.map((p,y)=>({id:id(),name:p,last:ago(Math.round(b.days*(0.3+0.2*((x+y)%5))))}))});return s}
-function normJ(s){s.journals.forEach(j=>{if(j.days<30)j.days=30});return s}
-function seed(){return normJ(addPeople(seed0()))}
+function seed(){return addPeople(seed0())}
 function seed0(){const J=(n,d,a)=>({id:id(),name:n,days:d,last:ago(a)});
 return{
 journals:[J('Журнал приёма-сдачи смены',1,1),J('Вахтовый журнал мастера',1,0),J('Журнал обходов технологического оборудования',1,1),J('Журнал учёта показаний КИПиА',1,2),J('Журнал нарядов-допусков',1,0),J('Журнал учёта работ повышенной опасности',7,5),J('Журнал ступенчатого контроля по ОТ и ПБ',7,9),J('Журнал проверки средств защиты',30,20),J('Журнал учёта противоаварийных тренировок',30,34),J('Журнал дефектов и неисправностей',7,3)],
 briefs:[J('Повторный инструктаж по охране труда',180,170),J('Противопожарный инструктаж',180,120),J('Противоаварийная тренировка (ПЛА)',90,95)],
 calibs:[{id:id(),name:'Манометры (линия сепарации)',days:365,last:ago(340)},{id:id(),name:'Датчик уровня сепаратора',days:365,last:ago(200)},{id:id(),name:'Узел учёта нефти (расходомер)',days:365,last:ago(380)},{id:id(),name:'Газоанализаторы стационарные',days:180,last:ago(150)},{id:id(),name:'Предохранительные клапаны (ревизия)',days:365,last:ago(90)}],
 tasks:[{id:id(),text:'Обход резервуарного парка',scope:'day'},{id:id(),text:'Проверить уровни в сепараторах',scope:'day'},{id:id(),text:'Отобрать пробу нефти на содержание воды',scope:'day'},{id:id(),text:'Контроль температуры в печи подогрева',scope:'night'},{id:id(),text:'Проверка аварийной сигнализации',scope:'night'},{id:id(),text:'Подготовить заявку на поверку манометров',scope:'week'},{id:id(),text:'Сверить графики ППР с механиками',scope:'week'},{id:id(),text:'Свести отчёт по подготовке нефти за месяц',scope:'month'},{id:id(),text:'Провести противоаварийную тренировку',scope:'month'}]}}
-let S;try{S=JSON.parse(localStorage.getItem('pm1'))}catch(e){}if(!S||!S.journals)S=seed();else addPeople(S);
-normJ(S);ensureSch();KINDS.briefs.soon=(S&&S.warn)||14;
-const save=()=>{try{localStorage.setItem('pm1',JSON.stringify(S))}catch(e){}};
+let S=null;
+// Secure local vault. No password, plaintext vault or recovery material is sent to a server.
+const VERSION='1.3 Web',VAULT='pm-master-helper-vault-v1',RECOVERY='pm-master-helper-recovery-v1',LEGACY='pm1',ITER=600000,MAX_TEXT=4096,MAX_JSON=2000000,MAX_ENVELOPE=MAX_JSON*6+1000,ID_RE=/^[A-Za-z0-9_-]{1,80}$/;
+const m=document.getElementById('m'),n=document.getElementById('n'),gear=document.getElementById('gear'),ss=document.getElementById('save-state'),lockButton=document.getElementById('lock-button');
+const bytes=new TextEncoder(),decoder=new TextDecoder('utf-8',{fatal:true}),own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+// Keep the previous GitHub Pages storage keys for in-place migration.
+// Only encrypted records are written to the primary and recovery stores.
+const webStore={
+ getItem:k=>localStorage.getItem(k),
+ setItem:(k,v)=>{if(![VAULT,RECOVERY].includes(k))fail('Неизвестное хранилище');readEnvelope(v);try{localStorage.setItem(k,v)}catch(e){if(e.name!=='QuotaExceededError'&&e.name!=='NS_ERROR_DOM_QUOTA_REACHED')throw e;/* Prioritize encrypted records over rebuildable deadline history. */localStorage.removeItem(WEB_DEADLINE);localStorage.setItem(k,v)}},
+ removeItem:k=>localStorage.removeItem(k)
+};
+function randomBytes(length){return crypto.getRandomValues(new Uint8Array(length))}
+function releaseKey(k){} // Browser CryptoKeys become unreachable when the session is cleared.
+async function decryptText(en,k){
+ if(en.version===2){if(!k||k.version!==2||k.meta.recordId!==en.meta.recordId)fail('Копия защищена другим ключом');return decoder.decode(await aesDecrypt(k.data,en.iv,dataAAD(en.meta),en.ct))}
+ if(k&&k.version===2)fail('Укажите пароль старой копии');
+ return decoder.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:en.iv,additionalData:aad(en.sa),tagLength:128},k,en.ct))
+}
+let key=null,salt=null,lastRaw=null,writeTail=Promise.resolve(true),pending=0,writeOK=true,busy=false,lockMessage='',lastActivity=Date.now(),failedAttempts=0,tryAfter=0,sourceChanged=false,volatileRaw=null,volatileBase=null,writeSequence=0;
+const validObj=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
+const fail=(msg='Неверный формат данных')=>{throw new Error(msg)};
+function shape(o,allowed){if(!validObj(o)||Object.keys(o).some(k=>!allowed.includes(k)))fail()}
+function str(v,max=MAX_TEXT){if(typeof v!=='string'||v.length>max)fail('Некорректный текст в записи');return v}
+function ident(v){if(typeof v!=='string'||!ID_RE.test(v))fail('Некорректный идентификатор');return v}
+function num(v,min,max,integer=false){if(typeof v!=='number'||!Number.isFinite(v)||v<min||v>max||(integer&&!Number.isInteger(v)))fail('Число вне допустимых пределов');return v}
+function dateStr(v){if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v)||v<'1900-01-01'||v>'9999-12-31')fail('Некорректная дата');const d=new Date(v+'T00:00:00Z');if(!Number.isFinite(+d)||d.toISOString().slice(0,10)!==v)fail('Несуществующая дата');return v}
+function arr(v,limit){if(!Array.isArray(v)||v.length>limit)fail('Некорректный или слишком большой список');return v}
+function unique(a){const seen=new Set();for(const x of a){if(seen.has(x.id))fail('Повторяющийся идентификатор');seen.add(x.id)}return a}
+function readPerson(p,withDate=false){shape(p,withDate?['id','name','last']:['id','name']);return {id:ident(p.id),name:str(p.name),...(withDate?{last:dateStr(p.last)}:{})}}
+function periodItem(j){shape(j,['id','name','days','last','lt','people']);const o={id:ident(j.id),name:str(j.name),days:num(j.days,1,36500,true),last:dateStr(j.last)};
+ if(j.lt!==undefined&&j.lt!==''){if(!['people','equip'].includes(j.lt))fail('Неизвестный вид журнала');o.lt=j.lt}
+ if(j.people!==undefined)o.people=unique(arr(j.people,3000).map(p=>readPerson(p,true)));return o}
+function readTask(t,index){shape(t,['id','text','scope','done','date','due','time','ord']);let scope=t.scope;if(!['plan','day','night','week','month','def'].includes(scope))fail('Неизвестный вид задачи');
+ const o={id:ident(t.id),text:str(t.text),scope,done:t.done===undefined?false:t.done,ord:t.ord===undefined||t.ord===null?index:num(t.ord,0,Number.MAX_SAFE_INTEGER)};
+ if(typeof o.done!=='boolean')fail('Неверный статус задачи');
+ if(t.date!==undefined&&t.date!=='')o.date=dateStr(t.date);
+ if(t.due!==undefined&&t.due!=='')o.due=dateStr(t.due);
+ if(t.time!==undefined){if(typeof t.time!=='string'||!/^$|^(?:[01]\d|2[0-3]):[0-5]\d$/.test(t.time))fail('Неверное время задачи');o.time=t.time}
+ if(scope==='day'||scope==='night'){o.scope='plan';o.date=o.date||iso(today())}
+ if(o.scope==='plan'&&!o.date)fail('Не указана дата задачи в планере');return o}
+const SHIFT_CODES=['','В','О','Б','ДП','1/8','1/11','2/11','1/Ч','2/Ч'];
+function readCell(v){
+ let c,note='',h;
+ if(typeof v==='string'){c=v}else{shape(v,['c','n','h']);c=v.c;note=v.n===undefined?'':str(v.n);if(v.h!==undefined&&v.h!==null&&v.h!==''){if(typeof v.h==='string'&&/^\d+(?:\.\d+)?$/.test(v.h))h=+v.h;else h=v.h}}
+ const legacyHours={'8':8,'1/9':9,'1/10':10};
+ if(typeof c==='string'&&own(legacyHours,c)){h=h===undefined?legacyHours[c]:h;c='1/Ч'}else if(c==='Ч')c='1/Ч';
+ if(!SHIFT_CODES.includes(c))fail('Неизвестный код смены');if(h!==undefined)num(h,0,24);
+ return note||h!==undefined?{c,n:note,...(h!==undefined?{h}:{})}:c
+}
+function validateState(d){
+ shape(d,['journals','briefs','calibs','tasks','sch','exj','bk','warn','hand','demo']);
+ const journals=unique(arr(d.journals,5000).map(periodItem)),briefs=unique(arr(d.briefs,5000).map(periodItem)),calibs=unique(arr(d.calibs,5000).map(periodItem)),tasks=unique(arr(d.tasks,15000).map(readTask));
+ unique([...journals,...briefs]);
+ const s={journals,briefs,calibs,tasks,sch:{people:[],cells:Object.create(null)},exj:1};
+ if(d.sch!==undefined){shape(d.sch,['people','cells']);s.sch.people=unique(arr(d.sch.people,3000).map(p=>readPerson(p)));if(!validObj(d.sch.cells)||Object.keys(d.sch.cells).length>120000)fail('Некорректный график');
+ for(const [k,v] of Object.entries(d.sch.cells)){const parts=k.split('|');if(parts.length!==2)fail('Некорректная ячейка графика');ident(parts[0]);dateStr(parts[1]);s.sch.cells[k]=readCell(v)}}
+ if(d.bk!==undefined&&d.bk!=='')s.bk=dateStr(d.bk);
+ if(d.warn!==undefined)s.warn=num(d.warn,1,365,true);
+ if(d.demo!==undefined){if(typeof d.demo!=='boolean')fail();s.demo=d.demo}
+ if(d.hand!==undefined&&d.hand!==null){const h=d.hand;shape(h,['from','to','t','note','moved']);if(!['day','night'].includes(h.from)||!['day','night'].includes(h.to))fail();s.hand={from:h.from,to:h.to,t:num(h.t,0,Number.MAX_SAFE_INTEGER),note:str(h.note||''),moved:num(h.moved,0,1000000,true)}}
+ if(JSON.stringify(s).length>MAX_JSON)fail('Размер базы превышает 2 млн символов');return s
+}
+function parseState(raw){if(typeof raw!=='string'||raw.length>MAX_JSON)fail('Слишком большая или отсутствующая копия');return validateState(JSON.parse(raw))}
+function b64(a){let out='';for(let i=0;i<a.length;i+=8192)out+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(out)}
+function unb64(s){if(typeof s!=='string'||s.length>MAX_ENVELOPE||!s.length||s.length%4!==0||!/^[A-Za-z0-9+/]+={0,2}$/.test(s))fail('Повреждённая шифрованная копия');return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+const REC_ALPHABET='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+function recoveryCode(){
+ const a=randomBytes(20);let out='',v=0,bits=0;
+ for(const x of a){v=(v<<8)|x;bits+=8;while(bits>=5){bits-=5;out+=REC_ALPHABET[(v>>>bits)&31]}}
+ a.fill(0);return out.match(/.{4}/g).join('-')
+}
+function normalizeRecovery(code){const v=String(code).toUpperCase().replace(/[\s-]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');if(!/^[0-9A-HJKMNP-TV-Z]{32}$/.test(v)||[...v].some(c=>!REC_ALPHABET.includes(c)))fail('Введите ключ из 32 символов');return v}
+function gcm(iv,additionalData){return {name:'AES-GCM',iv,additionalData,tagLength:128}}
+function wrapAAD(meta,purpose){return bytes.encode('PM-VAULT|2|'+purpose+'|'+meta.recordId+(purpose==='password'?'|'+meta.salt:''))}
+const metaKeys=['recordId','salt','wrapIv','wrappedKey','recoveryIv','recoveryKey'];
+function dataAAD(meta){return bytes.encode('PM-VAULT|2|DATA|'+metaKeys.map(k=>meta[k]).join('|'))}
+function readEnvelope(raw){
+ if(typeof raw!=='string'||raw.length>MAX_ENVELOPE)fail('Слишком большая копия');
+ const o=JSON.parse(raw),common=['format','version','kdf','iterations','salt','iv','ciphertext'];
+ if(o.format!=='PM-VAULT'||o.kdf!=='PBKDF2-SHA256'||o.iterations!==ITER||![1,2].includes(o.version))fail('Несовместимый формат шифрования');
+ shape(o,o.version===1?common:[...common,...metaKeys.filter(k=>k!=='salt')]);
+ const sa=unb64(o.salt),iv=unb64(o.iv),ct=unb64(o.ciphertext);
+ if(sa.length!==16||iv.length!==12||ct.length<16)fail('Повреждённая шифрованная копия');
+ if(o.version===1)return {version:1,sa,iv,ct};
+ const meta=Object.fromEntries(metaKeys.map(k=>[k,o[k]]));
+ for(const [name,size] of [['recordId',16],['wrapIv',12],['wrappedKey',48],['recoveryIv',12],['recoveryKey',48]])if(unb64(meta[name]).length!==size)fail('Повреждённый ключ');
+ return {version:2,sa,iv,ct,meta}
+}
+async function importRawKey(raw){
+ return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt'])
+}
+async function aesEncrypt(k,iv,a,raw){
+ return new Uint8Array(await crypto.subtle.encrypt(gcm(iv,a),k,raw))
+}
+async function aesDecrypt(k,iv,a,ct){
+ return new Uint8Array(await crypto.subtle.decrypt(gcm(iv,a),k,ct))
+}
+async function recoveryKEK(code){
+ const norm=normalizeRecovery(code);
+ const material=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes.encode('PM-RECOVERY-KEY|1|'+norm)));
+ try{return await crypto.subtle.importKey('raw',material,'AES-GCM',false,['encrypt','decrypt'])}finally{material.fill(0)}
+}
+async function newRecoveryVault(state,password,code){
+ const sa=randomBytes(16),meta={recordId:b64(randomBytes(16)),salt:b64(sa),wrapIv:b64(randomBytes(12)),recoveryIv:b64(randomBytes(12))};
+ const rawKey=randomBytes(32);let p=null,r=null,k=null,complete=false;
+ try{
+  p=await derive(password,sa);r=await recoveryKEK(code);
+  meta.wrappedKey=b64(await aesEncrypt(p,unb64(meta.wrapIv),wrapAAD(meta,'password'),rawKey));
+  meta.recoveryKey=b64(await aesEncrypt(r,unb64(meta.recoveryIv),wrapAAD(meta,'recovery'),rawKey));
+  k={version:2,meta,data:await importRawKey(rawKey)};
+  const raw=await seal(state,k,sa);
+  const c1=await openEnvelope(raw,password);releaseKey(c1.k);
+  const c2=await openEnvelope(raw,code,true);releaseKey(c2.k);
+  complete=true;return {raw,k,sa}
+ }finally{rawKey.fill(0);releaseKey(p);releaseKey(r);if(!complete)releaseKey(k)}
+}
+function aad(sa){return bytes.encode('PM-VAULT|1|PBKDF2-SHA256|'+ITER+'|'+b64(sa))}
+async function derive(password,sa){if(typeof password!=='string'||!password.length||password.length>256)fail('Некорректный пароль');const material=await crypto.subtle.importKey('raw',bytes.encode(password),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:sa,iterations:ITER},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function seal(state,k,sa){const iv=randomBytes(12);const raw=JSON.stringify(validateState(state));if(k.version===2){const ct=await aesEncrypt(k.data,iv,dataAAD(k.meta),bytes.encode(raw));return JSON.stringify({format:'PM-VAULT',version:2,kdf:'PBKDF2-SHA256',iterations:ITER,...k.meta,iv:b64(iv),ciphertext:b64(ct)})}const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:aad(sa),tagLength:128},k,bytes.encode(raw)));return JSON.stringify({format:'PM-VAULT',version:1,kdf:'PBKDF2-SHA256',iterations:ITER,salt:b64(sa),iv:b64(iv),ciphertext:b64(ct)})}
+async function openEnvelope(raw,password,recover=false){
+ const en=readEnvelope(raw);
+ if(en.version===1){if(recover)fail('Ключ восстановления не был настроен для этой копии');const k=await derive(password,en.sa);try{return {state:parseState(await decryptText(en,k)),k,sa:en.sa}}catch(e){releaseKey(k);throw e}}
+ const meta=en.meta,purpose=recover?'recovery':'password';
+ const kek=recover?await recoveryKEK(password):await derive(password,en.sa);let rawKey=null,k=null,complete=false;
+ try{rawKey=await aesDecrypt(kek,unb64(recover?meta.recoveryIv:meta.wrapIv),wrapAAD(meta,purpose),unb64(recover?meta.recoveryKey:meta.wrappedKey));
+  if(rawKey.length!==32)fail('Повреждённый ключ');
+  k={version:2,meta,data:await importRawKey(rawKey)};
+  const state=parseState(await decryptText(en,k));complete=true;return {state,k,sa:en.sa}
+ }finally{if(rawKey)rawKey.fill(0);releaseKey(kek);if(!complete)releaseKey(k)}
+
+}
+function cryptoReady(){return !!(globalThis.isSecureContext&&globalThis.crypto&&crypto.subtle)}
+function vaultRead(){return webStore.getItem(VAULT)}
+async function putVault(raw,expected,checkpoint=false){
+ return browserLock('pm-master-helper-vault-v1',()=>{
+  if(vaultRead()!==expected)throw new Error('Данные изменились в другом окне');
+  if(checkpoint&&expected!==null){webStore.setItem(RECOVERY,expected);if(webStore.getItem(RECOVERY)!==expected)fail('Не удалось сохранить точку восстановления')}
+  webStore.setItem(VAULT,raw);
+  if(vaultRead()!==raw)throw new Error('Не удалось проверить сохранение');lastRaw=raw
+ })
+}
+function status(t,error=false){ss.textContent=t;ss.classList.toggle('sec-error',error)}
+function save(){
+ if(!S||!key)return Promise.resolve(false);
+ const sequence=++writeSequence;
+ let snapshot;try{snapshot=validateState(S)}catch(e){writeOK=false;const msg='Изменения не сохранены: '+e.message;status(msg,true);writeTail=writeTail.catch(()=>false).then(()=>{if(sequence===writeSequence){writeOK=false;status(msg,true)}return false});return writeTail}
+ const k=key,sa=salt;pending++;status('Сохранение…');
+ const job=writeTail.catch(()=>false).then(async()=>{let ok=false;try{if(key!==k||sourceChanged)fail('Хранилище изменено в другом окне');const raw=await seal(snapshot,k,sa);if(key!==k||sourceChanged)fail('Хранилище изменено в другом окне');await putVault(raw,lastRaw);ok=true;return true}catch(e){return false}finally{pending--;if(sequence===writeSequence){writeOK=ok&&!sourceChanged;status(writeOK?'🔒 Записи зашифрованы':'⚠️ Не сохранено — проверь память устройства или другое окно. Сделай резервную копию.',!writeOK);if(writeOK)appBadge()}}});
+ writeTail=job;return job
+}
+let settingsPage='',recoveryDraft='',recoveryMessage='';
+function resetUI(){settingsPage='';recoveryDraft='';recoveryMessage='';tab='today';scope='plan';cur=null;adding=null;pend=null;se=null;plEdit=null;plMove=null;note='';sim=false;simn='';brush=null;bhv='';sfl=false;sstf=false;pld=iso(today());plTime='';plAll=false;fToday=false;tlAll=false;dlAll=false;sy=new Date().getFullYear();sm=new Date().getMonth();sv='m'}
+function startSession(state,k,sa,raw){S=state;key=k;salt=sa;lastRaw=raw;sourceChanged=false;writeOK=true;pending=0;writeSequence=0;writeTail=Promise.resolve(true);failedAttempts=0;tryAfter=0;lastActivity=Date.now();resetUI();KINDS.briefs.soon=S.warn||14;gear.hidden=false;lockButton.hidden=false;n.hidden=false;status('🔒 Записи зашифрованы');render()}
+function makeDemo(){const previous=S;try{S=seed();ensureSch();S.demo=true;return validateState(S)}finally{S=previous}}
+function blank(){return {journals:[],briefs:[],calibs:[],tasks:[],sch:{people:[],cells:Object.create(null)},exj:1}}
+function lockedView(msg=''){
+ n.hidden=true;n.innerHTML='';gear.hidden=true;lockButton.hidden=true;status('Версия '+VERSION);
+ let has=false,legacy=false,storageError=false;try{has=vaultRead()!==null||volatileRaw!==null;legacy=webStore.getItem(LEGACY)!==null}catch(e){storageError=true}
+ const ready=cryptoReady()&&!storageError;
+ m.innerHTML='<div class="card security-card"><h2>🔐 '+(has?'Приложение заблокировано':'Настройка защиты')+'</h2>'+
+ (ready?(has?'<p>Введите пароль для открытия записей на этом устройстве.</p>':'<p>Придумайте пароль или длинную парольную фразу (не менее 12 символов). После первого входа настройте ключ восстановления в разделе безопасности.</p>'+ (legacy?'<p><b>Найдены прежние записи.</b> Они будут перенесены в зашифрованное хранилище после проверки. Старые данные не удаляются, если перенос не удался.</p>':'<label class="sec-check"><input id="sec-demo" type="checkbox"> Начать с демонстрационных примеров</label>'))+
+ '<label for="sec-password">Пароль</label><input id="sec-password" type="password" maxlength="256" autocapitalize="off" spellcheck="false" autocomplete="'+(has?'current-password':'new-password')+'">'+
+ (!has?'<label for="sec-confirm">Повтори пароль</label><input id="sec-confirm" type="password" maxlength="256" autocomplete="new-password" autocapitalize="off" spellcheck="false">':'')+
+ '<button id="sec-submit" class="p" data-a="'+(has?'unlock':'setup')+'">'+(has?'Открыть':'Включить защиту')+'</button>':'<p class="sec-error">Для защиты необходимы HTTPS, Web Crypto и доступное хранилище браузера. Откройте приложение через GitHub Pages по HTTPS.</p>')+
+ (ready&&has?'<button class="full secondary" data-a="forgot">Забыли пароль?</button>':'')+
+ '<button class="full" data-a="install-web">Установить на телефон</button><button class="full" data-a="reload-web">Проверить обновления</button><p id="sec-message" class="sec-error" role="alert">'+esc(msg)+'</p><small>Записи зашифрованы и хранятся в браузере на этом устройстве. Серверной авторизации нет. Не очищайте данные сайта без резервной копии.</small></div>';
+}
+function setSecMessage(t){const e=document.getElementById('sec-message');if(e)e.textContent=t}
+function requirePass(p,q){if(p.length<12||p.length>256)fail('Пароль должен содержать от 12 до 256 символов');if(/^\d+$/.test(p)||/^(.)(?:\1)+$/u.test(p))fail('Не используй только цифры или повторяющиеся символы. Лучше длинная парольная фраза.');if(p!==q)fail('Пароли не совпадают')}
+async function auth(setup){
+ if(busy||!cryptoReady())return;
+ const pe=document.getElementById('sec-password'),qe=document.getElementById('sec-confirm'),de=document.getElementById('sec-demo');
+ if(!pe)return;let p=pe.value,q=qe?qe.value:'',demo=!!(de&&de.checked);pe.value='';if(qe)qe.value='';
+ if(Date.now()<tryAfter){setSecMessage('Подожди несколько секунд перед повторной попыткой.');return}
+ busy=true;const btn=document.getElementById('sec-submit');if(btn)btn.disabled=true;setSecMessage('Проверка…');
+ try{
+  const existing=vaultRead();
+  if(setup){if(existing!==null)fail('Хранилище уже создано. Перезагрузи страницу.');requirePass(p,q);const old=webStore.getItem(LEGACY);
+    const state=old!==null?parseState(old):demo?makeDemo():blank();
+    const sa=randomBytes(16),k=await derive(p,sa),raw=await seal(state,k,sa);
+    // Verify that the encrypted bytes really decrypt and validate before deleting the legacy copy.
+    const check=await openEnvelope(raw,p);releaseKey(check.k);
+    if(webStore.getItem(LEGACY)!==old)fail('Старые записи изменились в другом окне. Закрой его и повтори.');
+    await putVault(raw,null);
+    if(old!==null){try{if(webStore.getItem(LEGACY)===old)webStore.removeItem(LEGACY)}catch(e){lockMessage='Старая открытая копия осталась. Удали её после сохранения резервной копии.'}}
+    startSession(check.state,k,sa,raw);if(lockMessage)status(lockMessage,true)
+  }else{
+    if(existing===null&&!volatileRaw)fail('Хранилище не найдено. Перезагрузи страницу.');
+    if(volatileRaw){
+      const temp=await openEnvelope(volatileRaw,p),conflict=existing!==volatileBase;
+      startSession(temp.state,temp.k,temp.sa,existing);
+      volatileRaw=null;volatileBase=null;sourceChanged=conflict;writeOK=false;
+      status('⚠️ Восстановлены временные несохранённые изменения. '+(conflict?'Другое окно изменило базу — создай отдельную копию.':'Повтори сохранение или создай копию.'),true);return;
+    }
+    const opened=await openEnvelope(existing,p);
+    if(vaultRead()!==existing)fail('Записи изменились. Повтори вход.');
+    startSession(opened.state,opened.k,opened.sa,existing);
+    if(webStore.getItem(LEGACY)!==null)status('⚠️ Обнаружена открытая копия старой версии. Проверь её перед удалением.',true)
+  }
+ }catch(e){if(!setup){failedAttempts++;tryAfter=Date.now()+Math.min(15000,1000*Math.max(1,failedAttempts-2));setSecMessage('Не удалось открыть: неверный пароль, повреждённая копия или недоступное хранилище. Данные не изменены.')}else setSecMessage('Защита не включена: '+(e.message||'ошибка сохранения')+'. Старые записи не удалены.')}
+ finally{busy=false;p='';q='';if(btn)btn.disabled=false}
+}
+async function lock(automatic=false){
+ if(!S||busy)return;busy=true;
+ try{
+  await writeTail;let message='';
+  if(!writeOK||sourceChanged){
+    if(!automatic&&!confirm('Есть несохранённые изменения. Временная зашифрованная копия останется доступна до закрытия страницы. Заблокировать?'))return;
+    try{volatileRaw=await seal(S,key,salt);volatileBase=lastRaw;message='Несохранённые изменения размещены во временной зашифрованной копии. Не закрывай страницу: введи пароль и сохрани отдельную копию.'}
+    catch(e){if(!automatic){status('⚠️ Не удалось подготовить временную копию. Исправь ошибочные данные перед блокировкой.',true);return}
+      volatileRaw=null;volatileBase=null;message='Не удалось сохранить некорректные изменения перед автоблокировкой. Последняя сохранённая база не изменена.'}
+  }
+  tokenSignature='';tokenEvents=null;key=null;salt=null;S=null;resetUI();lockedView(message)
+ }finally{busy=false}
+}
+function showForgot(){
+ let supported=false;
+ try{supported=readEnvelope(volatileRaw||vaultRead()).version===2}catch(e){}
+ m.innerHTML='<div class="card security-card"><button class="back-link" data-a="back-login">‹ Назад ко входу</button><h2>Восстановление пароля</h2>'+
+ (supported?'<p>Введите сохранённый ключ восстановления и придумайте новый пароль.</p><label for="reset-code">Ключ восстановления</label><input id="reset-code" type="password" maxlength="96" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX"><label for="reset-new">Новый пароль (от 12 символов)</label><input id="reset-new" type="password" maxlength="256" autocomplete="new-password"><label for="reset-repeat">Повторите пароль</label><input id="reset-repeat" type="password" maxlength="256" autocomplete="new-password"><button class="p full" data-a="reset-password">Восстановить доступ</button>':'<p>Для этих записей ключ восстановления ещё не создан. Без прежнего пароля открыть их нельзя.</p><p>Если вспомните пароль, войдите и настройте ключ в разделе «Пароль и защита». Ваши данные не удалены.</p>')+
+ '<p id="sec-message" class="sec-error" role="alert"></p></div>'
+}
+async function recoverPassword(){
+ if(busy||S||Date.now()<tryAfter){setSecMessage('Подождите перед повторной попыткой.');return}
+ const a=document.getElementById('reset-code'),b=document.getElementById('reset-new'),c=document.getElementById('reset-repeat');if(!a||!b||!c)return;
+ let code=a.value,p=b.value,q=c.value;a.value=b.value=c.value='';busy=true;setSecMessage('Проверка ключа…');
+ try{
+  requirePass(p,q);
+  const old=vaultRead();if(volatileRaw&&old!==volatileBase)fail('Есть конфликт несохранённых записей. Сначала войдите с прежним паролем.');
+  const checked=await openEnvelope(volatileRaw||old,code,true);releaseKey(checked.k);
+  const next=await newRecoveryVault(checked.state,p,code);
+  try{await putVault(next.raw,old)}catch(e){releaseKey(next.k);throw e}volatileRaw=null;volatileBase=null;
+  startSession(checked.state,next.k,next.sa,next.raw);status('Пароль восстановлен. Данные сохранены.');settingsPage='security';tab='more';render();setNote('Пароль изменён. Ключ восстановления прежний. Создайте новую резервную копию.')
+ }catch(e){failedAttempts++;tryAfter=Date.now()+Math.min(15000,1000*Math.max(1,failedAttempts-2));setSecMessage('Восстановление не выполнено. Проверьте ключ и новый пароль. '+(e.message||'')+' Данные не изменены.')}
+ finally{busy=false;code=p=q=''}
+}
+function recoveryActive(){return !!(key&&key.version===2)}
+function prepareRecovery(){recoveryDraft=recoveryCode();recoveryMessage='';render();const e=document.getElementById('new-recovery-card');if(e&&e.scrollIntoView)e.scrollIntoView({block:'start'})}
+async function enableRecovery(){
+ if(!S||busy||!recoveryDraft)return;
+ const pc=document.getElementById('recovery-password'),rc=document.getElementById('recovery-confirm');if(!pc||!rc)return;
+ let p=pc.value,code=rc.value;pc.value=rc.value='';busy=true;
+ try{
+  if(normalizeRecovery(code)!==normalizeRecovery(recoveryDraft))fail('Ключ не совпадает. Перепишите его полностью.');
+  await writeTail;if(!writeOK||sourceChanged)fail('Сначала сохраните записи');
+  const checked=await openEnvelope(lastRaw,p);releaseKey(checked.k);
+  const next=await newRecoveryVault(S,p,code);
+  try{await putVault(next.raw,lastRaw)}catch(e){releaseKey(next.k);throw e}releaseKey(key);key=next.k;salt=next.sa;recoveryDraft='';
+  render();setNote('Ключ восстановления включён. Сохраните новую резервную копию — прежние копии не изменены.');
+ }catch(e){recoveryMessage='Не удалось включить восстановление: '+(e.message||'проверьте пароль');const el=document.getElementById('recovery-message');if(el)el.textContent=recoveryMessage}
+ finally{p=code='';busy=false}
+}
+function securitySettings(){
+ let legacyWarning='';
+ try{if(webStore.getItem(LEGACY)!==null)legacyWarning='<p class="sec-error">Обнаружены незашифрованные записи старой версии. После проверки переноса и сохранения копии отключите старые окна, затем удалите их.</p><button data-a="legacy-delete">Удалить старую открытую копию</button>'}catch(e){}
+ const active=recoveryActive();
+ const draft=recoveryDraft?'<div class="card recovery-key-card" id="new-recovery-card"><h3>Сохраните этот ключ</h3><div class="recovery-key" aria-label="Новый ключ восстановления">'+esc(recoveryDraft)+'</div><p>Запишите ключ на бумаге или в надёжном менеджере паролей. Не храните его вместе с резервной копией. Старый ключ перестанет открывать новые записи только после подтверждения.</p><label for="recovery-confirm">Повторите сохранённый ключ</label><input id="recovery-confirm" type="password" maxlength="96" autocomplete="off" spellcheck="false" autocapitalize="characters"><label for="recovery-password">Текущий пароль приложения</label><input id="recovery-password" type="password" maxlength="256" autocomplete="current-password"><button class="p full" data-a="recovery-enable">Подтвердить и включить</button><button class="full" data-a="recovery-cancel">Отмена</button><p id="recovery-message" class="sec-error" role="alert">'+esc(recoveryMessage)+'</p></div>':'';
+ return '<div class="card settings-card"><h3>Вход в приложение</h3><p>Записи зашифрованы. Приложение блокируется после 5 минут бездействия.</p><button class="full" data-a="pwform">Изменить пароль</button><div id="pw-box" hidden><label>Текущий пароль<input id="pw-old" type="password" maxlength="256" autocomplete="current-password"></label><label>Новый пароль (от 12 символов)<input id="pw-new" type="password" maxlength="256" autocomplete="new-password"></label><label>Повторите новый пароль<input id="pw-repeat" type="password" maxlength="256" autocomplete="new-password"></label>'+
+ (active?'<label>Сохранённый ключ восстановления<input id="pw-recovery" type="password" maxlength="96" autocomplete="off" spellcheck="false"></label><small>Если не помните ключ, оставьте поле пустым. Восстановление будет отключено после подтверждения; затем создайте новый ключ.</small>':'')+
+ '<button data-a="pwchange" class="p full">Сохранить новый пароль</button></div><button class="full" data-a="lock">Заблокировать приложение</button><button class="full" data-a="retry-save">Повторить сохранение</button>'+legacyWarning+'</div><div class="card settings-card"><h3>Восстановление пароля</h3><p class="state-chip '+(active?'good':'attention')+'">'+(active?'Включено':'Не настроено')+'</p><p>Если забудете пароль, сохранённый ключ поможет создать новый без потери записей. Без пароля и ключа доступ восстановить нельзя.</p>'+
+ (recoveryDraft?'':'<button class="p full" data-a="recovery-prepare">'+(active?'Создать новый ключ':'Настроить восстановление')+'</button>')+'</div>'+draft+'<p id="bk-note" role="status">'+esc(note)+'</p>'
+}
+function rawBackupInput(){const box=document.getElementById('bk');return box?box.value.trim():''}
+function setNote(t){note=t;for(const id of ['bk-note','bk-note-top']){const el=document.getElementById(id);if(el)el.textContent=t}}
+async function exportBackup(){
+ if(busy||!S)return;busy=true;try{await writeTail;const snapshot=validateState(S);snapshot.bk=iso(today());const raw=await seal(snapshot,key,salt);const box=document.getElementById('bk');if(box){box.value=raw;box.select()}
+  // Update only the timestamp, after we have produced the encrypted copy.
+  S.bk=snapshot.bk;const ok=await save();setNote(ok?'Зашифрованная копия готова. Сохрани текст или файл отдельно.':'Зашифрованная копия готова. Сохранение на устройстве не удалось — обязательно сохрани копию отдельно.');
+ }catch(e){setNote('Не удалось подготовить копию: '+e.message)}finally{busy=false}
+}
+function downloadBackup(){
+ const raw=rawBackupInput();try{readEnvelope(raw);saveFile(raw,'PM-backup-'+iso(today())+'.json','application/json');setNote('Файл подготовлен. Проверьте, что он сохранён в «Файлах» или «Загрузках».')}catch(e){setNote('Не удалось начать сохранение. Сначала создайте зашифрованную копию.')}
+}
+async function shareBackup(){
+ const raw=rawBackupInput();try{readEnvelope(raw);const f=new File([raw],'PM-backup-'+iso(today())+'.json',{type:'application/json'});
+  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Зашифрованная резервная копия'});setNote('Проверьте, что копия сохранена отдельно.')}catch(e){if(e.name!=='AbortError')downloadBackup()}}
+  else downloadBackup()
+ }catch(e){setNote('Сначала создайте зашифрованную копию.')}
+}
+async function importBackup(recovery=false){
+ if(busy||!S)return;
+ let raw;try{raw=recovery?webStore.getItem(RECOVERY):rawBackupInput()}catch(e){setNote('Хранилище недоступно.');return}if(!raw){setNote('Копия не найдена.');return}
+ if(raw.length>MAX_ENVELOPE){setNote('Копия слишком большая.');return}
+ busy=true;try{await writeTail;
+  if(!writeOK||sourceChanged)fail('Сначала сохрани текущие изменения или открой приложение заново');
+  let state;const obj=JSON.parse(raw);
+  if(validObj(obj)&&obj.format==='PM-VAULT'){
+   const pe=document.getElementById('backup-password');const password=pe?pe.value:'';if(pe)pe.value='';const re=document.getElementById('backup-recovery-code'),recoveryCredential=re?re.value:'';if(re)re.value='';
+   if(password||recoveryCredential){try{const opened=await openEnvelope(raw,recoveryCredential||password,!!recoveryCredential);state=opened.state;releaseKey(opened.k)}catch(e){fail('Неверный пароль или ключ копии, либо копия повреждена')}}
+   else {try {const en=readEnvelope(raw);if(b64(en.sa)!==b64(salt))fail();state=parseState(await decryptText(en,key))}catch(e){fail('Укажи пароль, действовавший при создании копии')}}
+  }else state=parseState(raw);
+  if(!confirm((recovery?'Восстановить предыдущие записи?':'Заменить текущие записи данными из проверенной копии?')+' Текущая версия будет сохранена как зашифрованная точка восстановления.'))return;
+  const newRaw=await seal(state,key,salt),beforeRaw=lastRaw;
+  if(vaultRead()!==beforeRaw)fail('Записи изменились в другом окне');
+  // Keep the entire current encrypted vault before replacing it. On quota failure the primary vault stays intact.
+  await putVault(newRaw,beforeRaw,true);S=state;resetUI();tab='more';KINDS.briefs.soon=S.warn||14;settingsPage='backup';render();setNote('Копия проверена и восстановлена. Предыдущие записи сохранены как зашифрованная точка восстановления.');status('🔒 Записи зашифрованы')
+ }catch(e){setNote('Импорт отменён: '+e.message+'. Текущие записи не заменены.')}finally{busy=false}
+}
+async function passwordChange(){
+ if(busy||!S)return;const old=document.getElementById('pw-old'),nn=document.getElementById('pw-new'),repeat=document.getElementById('pw-repeat'),rc=document.getElementById('pw-recovery');if(!old||!nn||!repeat)return;
+ let p=old.value,q=nn.value,r=repeat.value,code=rc?rc.value:'';old.value=nn.value=repeat.value='';if(rc)rc.value='';busy=true;
+ try{
+  requirePass(q,r);await writeTail;if(!writeOK||sourceChanged)fail('Сначала сохраните текущие записи');
+  try{const checked=await openEnvelope(lastRaw,p);releaseKey(checked.k)}catch(e){fail('Текущий пароль неверен')}
+  let next;
+  if(recoveryActive()&&code){
+   try{const opened=await openEnvelope(lastRaw,code,true);releaseKey(opened.k)}catch(e){fail('Ключ восстановления неверен')}
+   next=await newRecoveryVault(S,q,code);
+  }else{
+   if(recoveryActive()&&!confirm('Без сохранённого ключа восстановление будет отключено. После смены пароля создайте новый ключ. Продолжить?'))return;
+   const sa=randomBytes(16),k=await derive(q,sa),raw=await seal(S,k,sa);const checked=await openEnvelope(raw,q);releaseKey(checked.k);next={raw,k,sa}
+  }
+  try{await putVault(next.raw,lastRaw)}catch(e){releaseKey(next.k);throw e}releaseKey(key);key=next.k;salt=next.sa;recoveryDraft='';render();setNote('Пароль изменён. '+(recoveryActive()?'Ключ восстановления сохранён.':'Настройте ключ восстановления.')+' Создайте новую резервную копию; прежние копии защищены старыми реквизитами.')
+ }catch(e){setNote('Пароль не изменён: '+e.message)}finally{p=q=r=code='';busy=false}
+}
+async function resetSecure(){
+ if(busy||!S)return;if(!confirm('Сбросить все записи и загрузить демонстрационные примеры? Это заменит рабочие данные.'))return;
+ busy=true;try{await writeTail;if(!writeOK||sourceChanged)fail('Сначала сохрани текущие записи');const state=makeDemo(),raw=await seal(state,key,salt),before=lastRaw;
+  if(vaultRead()!==before)fail('Записи изменились в другом окне');await putVault(raw,before,true);S=state;resetUI();tab='more';settingsPage='data';KINDS.briefs.soon=14;render();setNote('Загружены примеры. Предыдущие записи доступны в точке восстановления.');
+ }catch(e){setNote('Сброс отменён: '+e.message)}finally{busy=false}
+}
+let appearance={theme:'system',large:false,systemDark:false};
+function applyAppearance(){
+ const p=readPrefs();appearance={theme:p.theme,large:p.large,systemDark:!!(mediaDark&&mediaDark.matches)};
+ const root=document.documentElement;if(!root)return;
+ const dark=appearance.theme==='dark'||(appearance.theme==='system'&&appearance.systemDark);
+ root.setAttribute('data-theme',dark?'dark':'light');root.setAttribute('data-text',appearance.large?'large':'normal');
+ const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',dark?'#111923':'#F4F5F7')
+}
+function changeAppearance(theme,large){
+ try{writePrefs({theme,large});applyAppearance();if(S)render()}catch(e){alert('Не удалось сохранить внешний вид')}
+}
+async function persistWebStorage(){
+ const el=document.getElementById('bk-note');try{if(navigator.storage&&navigator.storage.persist){const ok=await navigator.storage.persist();setNote(ok?'Браузер разрешил постоянное хранение. Отдельная резервная копия всё равно необходима.':'Браузер не предоставил постоянное хранение. Регулярно сохраняйте копию.')}else setNote('Этот браузер не предоставляет настройку постоянного хранения.')}catch(e){setNote('Не удалось проверить постоянное хранение.')}
+}
+function initSecurity(){
+ applyAppearance();
+ if(window.top!==window.self){m.textContent='Открой приложение отдельно, вне встроенной рамки.';n.hidden=true;return}
+ lockedView();
+ const activity=()=>{if(S)lastActivity=Date.now()};
+ for(const event of ['pointerdown','keydown','input','touchstart'])document.addEventListener(event,activity,{passive:true});
+ setInterval(()=>{if(S&&Date.now()-lastActivity>=300000&&!busy)void lock(true)},10000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S&&Date.now()-lastActivity>=300000&&!busy)void lock(true)});
+ window.addEventListener('storage',e=>{if(S&&(e.key===VAULT||e.key===null)){sourceChanged=true;writeOK=false;status('⚠️ Записи изменились в другом окне. Сделай резервную копию перед выходом.',true)}else if(S&&e.key===LEGACY&&e.newValue!==null){status('⚠️ Старое окно снова создало незашифрованные записи. Закрой старое окно и проверь данные.',true)}});
+ window.addEventListener('beforeunload',e=>{if(volatileRaw||(S&&(pending||!writeOK))){e.preventDefault();e.returnValue=''}});
+ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!S&&['sec-password','sec-confirm'].includes(e.target.id)){e.preventDefault();const b=document.getElementById('sec-submit');if(b)b.click()}});
+}
+
 let tab='today',scope='plan',pld=iso(today()),plTime='',plAll=false,fToday=false,bhv='',plEdit=null,plMove=null,adding=null,pend=null,note='',cur=null,sy=new Date().getFullYear(),sm=new Date().getMonth(),sv='m',se=null,sfl=false,sstf=false,sim=false,simn='',tlAll=false,dlAll=false,brush=null;
 const SC={plan:'📅 Планер',week:'Неделя',month:'Месяц',def:'⚠️ Замечания'};
 const MO={30:1,90:3,180:6,365:12,730:24};
@@ -72,15 +487,15 @@ const stt=(i,k)=>{const d=diff(i);return d<0?'bad':d<=KINDS[k].soon?'warn':'ok'}
 const lab=i=>{const d=diff(i);return d<0?'просрочено '+(-d)+' дн.':d==0?'сегодня':'через '+d+' дн.'};
 const all=()=>Object.keys(KINDS).flatMap(k=>S[k].map(i=>({...i,k,d:diff(i),st:stt(i,k)})));
 function brow(i,k='briefs'){const s=stt(i,'briefs'),P=i.people||[],bad=P.filter(p=>ndays(p.last,i.days)<0).length;
-return `<div class="row ${s}" data-a="open" data-k="${k}" data-i="${i.id}" style="cursor:pointer"><div class="m"><b>${esc(i.name)}</b><small>${FR[i.days]||'каждые '+i.days+' дн.'} · ${P.length} ${i.lt=='equip'?'ед.':'чел.'}${bad?' · просрочено у '+bad:''}</small></div><div class="r"><span class="tag">${P.length?lab(i):'нет людей'}</span><span>›</span></div></div>`}
+return `<div class="row ${s}" data-a="open" data-k="${k}" data-i="${esc(i.id)}" style="cursor:pointer"><div class="m"><b>${esc(i.name)}</b><small>${FR[i.days]||'каждые '+i.days+' дн.'} · ${P.length} ${i.lt=='equip'?'ед.':'чел.'}${bad?' · просрочено у '+bad:''}</small></div><div class="r"><span class="tag">${P.length?lab(i):'нет людей'}</span><span>›</span></div></div>`}
 function prow(p,b){const d=ndays(p.last,b.days),s=d<0?'bad':d<=KINDS.briefs.soon?'warn':'ok';
-return `<div class="row pr ${s}"><div class="m"><textarea class="nm" rows="1" data-a="pname" data-i="${p.id}">${esc(p.name)}</textarea><small>следующий: ${dm(addd(p.last,b.days))}</small><label class="dl">Последний раз: <input type="date" data-a="pdate" data-i="${p.id}" value="${p.last}"></label></div><div class="r"><span class="tag">${d<0?'просрочено '+(-d)+' дн.':d==0?'сегодня':'осталось '+d+' дн.'}</span><button class="p" data-a="pdone" data-i="${p.id}" title="Инструктаж проведён">✓</button><button data-a="pdel" data-i="${p.id}">${pend==p.id?'Удалить?':'✕'}</button></div></div>`}
+return `<div class="row pr ${s}"><div class="m"><textarea class="nm" rows="1" data-a="pname" data-i="${esc(p.id)}">${esc(p.name)}</textarea><small>следующий: ${dm(addd(p.last,b.days))}</small><label class="dl">Последний раз: <input type="date" data-a="pdate" data-i="${esc(p.id)}" value="${esc(p.last)}"></label></div><div class="r"><span class="tag">${d<0?'просрочено '+(-d)+' дн.':d==0?'сегодня':'осталось '+d+' дн.'}</span><button class="p" data-a="pdone" data-i="${esc(p.id)}" title="Инструктаж проведён">✓</button><button data-a="pdel" data-i="${esc(p.id)}">${pend==p.id?'Удалить?':'✕'}</button></div></div>`}
 const jopts=i=>{const L=KINDS.journals.p.slice();if(!L.some(x=>x[0]==i.days))L.push([i.days,'Каждые '+i.days+' дн.']);return L.map(x=>`<option value="${x[0]}"${x[0]==i.days?' selected':''}>${x[1]}</option>`).join('')};
 const dleft=d=>Math.round((parse(d)-today())/DAY);
-const bkInfo=()=>S.bk?'Последняя копия: '+dm(parse(S.bk)):'Копия ещё не делалась';
+const bkInfo=()=>S.bk?'Последняя подготовленная копия: '+dm(parse(S.bk)):'Копия ещё не делалась';
 function bkBanner(){const n=S.bk?Math.round((today()-parse(S.bk))/DAY):null;if(n!==null&&n<14)return '';return `<div class="row bad"><div class="m"><b>Нет свежей резервной копии</b><small>${n===null?'Копия ещё не делалась':'Последняя копия '+n+' дн. назад'}</small></div></div>`}
-function whoBlock(){const td=iso(today()),G={'1/11':[],'2/11':[],'Ч':[],'ДП':[],'О':[],'Б':[]};S.sch.people.forEach(p=>{const c=gc(p.id,td),gk=/^1\//.test(c.c)?'1/11':c.c;if(G[gk])G[gk].push(esc(p.name)+(gk=='1/11'&&c.c!='1/11'?' <small>('+c.c+')</small>':'')+(c.c=='Ч'?' <small>('+c.h+' ч)</small>':'')+(c.n?` <small>(${esc(c.n)})</small>`:''))});
-const L=[['1/11','☀️ День'],['2/11','🌙 Ночь'],['Ч','Свои часы'],['ДП','🧳 День прибытия'],['О','🏖️ Отпуск'],['Б','🤒 Больничный']].filter(x=>G[x[0]].length);
+function whoBlock(){const td=iso(today()),G={'1/11':[],'2/11':[],'ДП':[],'О':[],'Б':[]};S.sch.people.forEach(p=>{const c=gc(p.id,td),gk=/^1\//.test(c.c)?'1/11':/^2\//.test(c.c)?'2/11':c.c;if(G[gk])G[gk].push(esc(p.name)+((gk=='1/11'||gk=='2/11')&&c.c!=gk?' <small>('+esc(ctxt(c))+')</small>':'')+(c.n?` <small>(${esc(c.n)})</small>`:''))});
+const L=[['1/11','☀️ День'],['2/11','🌙 Ночь'],['ДП','🧳 День прибытия'],['О','🏖️ Отпуск'],['Б','🤒 Больничный']].filter(x=>G[x[0]].length);
 return `<h2>👷 Кто сегодня на смене</h2><div class="card">${L.map(x=>`<div><b>${x[1]}:</b> ${G[x[0]].join(', ')}</div>`).join('')||'<small>На сегодня в графике ничего не заполнено</small>'}</div>`}
 function handToday(){const h=S.hand;if(!h||Date.now()-h.t>72e6)return '';return `<div class="card hint"><b>🔁 Передача смены (${h.from=='day'?'день → ночь':'ночь → день'})</b><br>${esc(h.note||'без заметки')}<br><small>Перенесено задач: ${h.moved}</small></div>`}
 function hand_(){if(scope!='day'&&scope!='night')return '';const to=scope=='day'?'night':'day',nm={day:'дневной',night:'ночной'},h=S.hand,left=S.tasks.filter(t=>t.scope==scope&&!t.done).length;
@@ -101,24 +516,24 @@ const seg=`<div class="seg">${Object.keys(SC).map(k=>`<button class="${k==scope?
 const nav=`<div class="top" style="margin:8px 0"><button data-a="pprev">‹</button><b>${WD[dt.getDay()]}, ${dm(dt)}${isT?' · сегодня':''}</b><button data-a="pnext">›</button></div>`;
 const tm=[''];for(let h=0;h<24;h++){tm.push(String(h).padStart(2,'0')+':00');tm.push(String(h).padStart(2,'0')+':30')}
 const add=`<div class="card"><input id="ptx" placeholder="Что запланировано"><select id="ptm">${tm.map(x=>`<option value="${x}"${x==plTime?' selected':''}>${x||'Без времени'}</option>`).join('')}</select><button class="p" data-a="padd">Добавить в планер</button></div>`;
-const task=t=>`<div class="pt ${t.done?'dn':''}${plMove===t.id?' mv':''}"${plMove&&plMove!==t.id?` data-a="pswap" data-i="${t.id}"`:''}><button data-a="tdone" data-i="${t.id}">${t.done?'☑':'☐'}</button><span>${t.time&&!t.time.endsWith(':00')?'<b>'+t.time+'</b> ':''}${esc(t.text)}</span><button data-a="pmv" data-i="${t.id}" title="Переместить">⇅</button><button data-a="tdel" data-i="${t.id}">✕</button></div>`;
+const task=t=>`<div class="pt ${t.done?'dn':''}${plMove===t.id?' mv':''}"${plMove&&plMove!==t.id?` data-a="pswap" data-i="${esc(t.id)}"`:''}><button data-a="tdone" data-i="${esc(t.id)}">${t.done?'☑':'☐'}</button><span>${t.time&&!t.time.endsWith(':00')?'<b>'+esc(t.time)+'</b> ':''}${esc(t.text)}</span><button data-a="pmv" data-i="${esc(t.id)}" title="Переместить">⇅</button><button data-a="tdel" data-i="${esc(t.id)}">✕</button></div>`;
 const by=h=>L.filter(t=>t.time&&+t.time.slice(0,2)==h).sort((a,b)=>a.time<b.time?-1:a.time>b.time?1:(a.ord||0)-(b.ord||0));
 const hrs=[];for(let h=0;h<24;h++)if(plAll||(h>=6&&h<=22)||by(h).length)hrs.push(h);
 const free=L.filter(t=>!t.time).sort((a,b)=>(a.ord||0)-(b.ord||0));
 let rows=`<div class="pl"><div class="pl-t">Без времени</div><div class="pl-c">${free.map(task).join('')}${slotAdd('')}</div></div>`;
 rows+=hrs.map(h=>{const hh=String(h).padStart(2,'0')+':00';return `<div class="pl"><div class="pl-t">${hh}</div><div class="pl-c">${by(h).map(task).join('')}${slotAdd(hh)}</div></div>`}).join('');
-const mvb=plMove?(()=>{const t=S.tasks.find(x=>x.id==plMove);return t?`<div class="card hint"><b>Перемещение:</b> ${esc(t.text)}<br><small>Нажми «сюда» у нужного времени или на другую задачу, чтобы поменяться с ней местами.</small><div class="r" style="margin-top:6px;flex-wrap:wrap"><button data-a="pday" data-k="-1">‹ На вчера</button><button data-a="pday" data-k="1">На завтра ›</button><button data-a="pmv" data-i="${t.id}">Отмена</button></div></div>`:''})():'';
+const mvb=plMove?(()=>{const t=S.tasks.find(x=>x.id==plMove);return t?`<div class="card hint"><b>Перемещение:</b> ${esc(t.text)}<br><small>Нажми «сюда» у нужного времени или на другую задачу, чтобы поменяться с ней местами.</small><div class="r" style="margin-top:6px;flex-wrap:wrap"><button data-a="pday" data-k="-1">‹ На вчера</button><button data-a="pday" data-k="1">На завтра ›</button><button data-a="pmv" data-i="${esc(t.id)}">Отмена</button></div></div>`:''})():'';
 return seg+nav+mvb+add+rows+`<div class="r" style="margin:8px 0;flex-wrap:wrap"><button data-a="pall">${plAll?'Скрыть ночные часы':'Показать все 24 часа'}</button><button data-a="pmove">Перенести невыполненные на завтра</button><button data-a="pclear">Убрать выполненные</button>${isT?'':'<button data-a="ptoday">К сегодня</button>'}</div>`}
 function tasksBlock(){const n=q=>S.tasks.filter(t=>t.scope==q&&!t.done).length,td=iso(today()),np=S.tasks.filter(t=>t.scope=='plan'&&t.date==td&&!t.done).length;return `<div class="card" data-a="tab" data-k="tasks" style="cursor:pointer"><b>🗒️ Задачи</b> · 📅 Сегодня: <b>${np}</b> · Неделя: <b>${n('week')}</b> · Месяц: <b>${n('month')}</b> · ⚠️ <b>${n('def')}</b> ›</div>`}
 const cnt=k=>{if(k=='tasks')return S.tasks.filter(t=>!t.done).length;if(k=='calibs')return S.calibs.filter(c=>diff(c)<0).length;if(k=='journals'||k=='briefs')return S[k].reduce((n,b)=>n+((b.people||[]).length?b.people.filter(p=>ndays(p.last,b.days)<0).length:(diff(b)<0?1:0)),0);return 0};
 const bdg=k=>{if(k=='briefs'){const c=briefCounts();return (c.yel?`<i class="bd y">${c.yel}</i>`:'')+(c.red?`<i class="bd">${c.red}</i>`:'')}const n=cnt(k);return n?`<i class="bd">${n}</i>`:''};
-function pal(){return `<div class="seg" style="flex-wrap:wrap;margin:6px 0"><button data-a="sbrush" data-k="" class="${brush===null?'on':''}">✎ Править</button>${Object.keys(K).map(k=>`<button data-a="sbrush" data-k="${k}" style="background:${K[k].bg};color:${K[k].tx};border:${brush===k?'3px solid var(--ac)':'1px solid var(--ln)'}">${k}</button>`).join('')}<button data-a="sbrush" data-k="-" class="${brush==='-'?'on':''}">Стереть</button></div>${brush!==null&&brush!=='-'?`<div class="r" style="margin:4px 0;gap:8px"><small>Часы для кисти:</small><input id="bh" data-a="bh" type="number" step="0.5" min="0" max="24" placeholder="по умолчанию" value="${bhv}" style="width:140px;margin:0"></div>`:''}<small style="color:var(--mu)">${brush===null?'Нажми на клетку: откроется окно со сменой и комментарием.':brush==='-'?'Режим «Стереть»: нажимай на клетки, чтобы очистить.':'Выбрана смена «'+brush+'»: нажимай на клетки, чтобы проставлять её подряд.'}</small>`}
+function pal(){return `<div class="seg" style="flex-wrap:wrap;margin:6px 0"><button data-a="sbrush" data-k="" class="${brush===null?'on':''}">✎ Править</button>${Object.keys(K).map(k=>`<button data-a="sbrush" data-k="${k}" style="background:${K[k].bg};color:${K[k].tx};border:${brush===k?'3px solid var(--ac)':'1px solid var(--ln)'}">${k}</button>`).join('')}<button data-a="sbrush" data-k="-" class="${brush==='-'?'on':''}">Стереть</button></div>${brush!==null&&brush!=='-'?`<div class="r" style="margin:4px 0;gap:8px"><small>Часы для кисти:</small><input id="bh" data-a="bh" type="number" step="0.5" min="0" max="24" placeholder="по умолчанию" value="${esc(bhv)}" style="width:140px;margin:0"></div>`:''}<small style="color:var(--mu)">${brush===null?'Нажми на клетку: откроется окно со сменой и комментарием.':brush==='-'?'Режим «Стереть»: нажимай на клетки, чтобы очистить.':'Выбрана смена «'+brush+'»: нажимай на клетки, чтобы проставлять её подряд.'}</small>`}
 function dueList(){const L=[];
 const lst=(k,b)=>{if((b.people||[]).length)b.people.forEach(p=>L.push({n:p.name,s:b.name,d:ndays(p.last,b.days),k,id:b.id,pid:p.id,op:1}));else L.push({n:b.name,s:KINDS[k].t,d:diff(b),k,id:b.id})};
 S.journals.forEach(b=>lst('journals',b));S.briefs.forEach(b=>lst('briefs',b));S.calibs.forEach(c=>L.push({n:c.name,s:KINDS.calibs.t,d:diff(c),k:'calibs',id:c.id}));
 return L.filter(x=>x.d<=10).sort((a,b)=>a.d-b.d)}
 function dueSect(){const L=dueList(),V=dlAll?L:L.slice(0,10);
-return `<h2>🔔 Подходят сроки (${L.length})</h2>${V.map(x=>`<div class="row ${x.d<0?'bad':'warn'}"${x.op?` data-a="open" data-k="${x.k}" data-i="${x.id}" style="cursor:pointer"`:''}><div class="m"><b>${esc(x.n)}</b><small>${KINDS[x.k].ic} ${esc(x.s)}</small></div><div class="r"><span class="tag">${x.d<0?'просрочено '+(-x.d)+' дн.':x.d==0?'сегодня':'через '+x.d+' дн.'}</span><button class="p" data-a="${x.op?'qdone':'done'}" data-k="${x.k}" data-i="${x.id}"${x.op?` data-p="${x.pid}"`:''}>✓</button></div></div>`).join('')||'<div class="card">Ближайшие 10 дней чисто 👍</div>'}${L.length>10?`<button data-a="dlall">${dlAll?'Свернуть':'Показать все'}</button>`:''}`}
+return `<h2>🔔 Подходят сроки (${L.length})</h2>${V.map(x=>`<div class="row ${x.d<0?'bad':'warn'}"${x.op?` data-a="open" data-k="${x.k}" data-i="${esc(x.id)}" style="cursor:pointer"`:''}><div class="m"><b>${esc(x.n)}</b><small>${KINDS[x.k].ic} ${esc(x.s)}</small></div><div class="r"><span class="tag">${x.d<0?'просрочено '+(-x.d)+' дн.':x.d==0?'сегодня':'через '+x.d+' дн.'}</span><button class="p" data-a="${x.op?'qdone':'done'}" data-k="${x.k}" data-i="${esc(x.id)}"${x.op?` data-p="${esc(x.pid)}"`:''}>✓</button></div></div>`).join('')||'<div class="card">Ближайшие 10 дней чисто 👍</div>'}${L.length>10?`<button data-a="dlall">${dlAll?'Свернуть':'Показать все'}</button>`:''}`}
 const TIPS=[["Перед сменой проверь исправность СИЗ: каска, очки, спецодежда и обувь, перчатки. Неисправные СИЗ не используй и не выдавай.", "Допуск к работе только после целевого инструктажа: каждый должен понимать свою задачу и знать опасные места.", "Не допускай к работе людей с признаками недомогания, сильной усталости или опьянения. Это обязанность мастера, а не придирка.", "Скользкие и захламлённые проходы, незакрытые люки и проёмы частая причина травм. Обходи участок и сразу устраняй или ограждай.", "Работы на высоте: проверь страховочную систему, точку крепления и ограждения до начала работы. Без страховки на высоту не выпускай.", "Неисправный инструмент или оборудование сразу изымай из работы, помечай и записывай в журнал дефектов.", "Тяжести поднимай правильно или с механизмом, грузы выше допустимой нормы только вдвоём или с подъёмным устройством.", "Проверь, что там, где есть шум, у персонала есть средства защиты слуха и их действительно носят.", "В холодное время напомни про тёплую спецодежду и перерывы на обогрев: переохлаждение снижает внимание и повышает риск травм.", "В жару следи за питьевым режимом, перерывами в тени и признаками теплового удара у людей на объекте.", "Каждый несчастный случай и «почти случай» разбирай с бригадой: причина, что менять, кто отвечает. Это самая дешёвая профилактика.", "Видишь нарушение: останови работу сразу и объясни причину, не откладывай разговор до конца смены.", "Проверяй срок годности и состояние касок, страховочных привязей и противогазов. Повреждённые и просроченные списывай.", "Возле движущихся механизмов не носи свободную одежду и украшения: их может затянуть.", "Перед работой с ручным инструментом проверь рукоятки и сам инструмент: без трещин, сколов и разболтанности.", "Зоны опасных работ ограждай и обозначай знаками, чтобы посторонние не заходили.", "Новичку назначь наставника на первые смены и проверь, что он знает пути эвакуации и свои обязанности.", "Не разрешай работать в одиночку там, где по правилам нужен напарник или наблюдающий.", "Лестницы и площадки обслуживания: проверь поручни, ступени и противоскользящее покрытие, особенно в мороз и дождь.", "Средства защиты органов дыхания подбирай по размеру и проверяй герметичность прилегания перед применением.", "Очки и защитные щитки обязательны там, где возможны брызги, стружка и искры. Без них не работай даже «на минуту».", "Перед опасной работой ещё раз опроси бригаду: что делаем, какие опасности, как действуем при аварии.", "Работа с химреагентами: проверь маркировку, паспорт безопасности и наличие нужных СИЗ до начала.", "Следи, чтобы питьевая вода и место для отдыха и обогрева были доступны. Усталость и обезвоживание ведут к ошибкам.", "Проверь освещённость рабочих мест и проходов, особенно в ночную смену: темнота повышает риск падений и ошибок.", "Сообщай о травмах и «почти случаях» сразу и без поиска виноватых. Скрытая проблема повторится.", "Допускай к работе только тех, у кого действуют медосмотр, инструктаж и проверка знаний, если они нужны для этой работы.", "Работы подрядчиков: проверь допуски, инструктаж, СИЗ и ответственных. Подрядчик на твоём участке тоже твоя зона ответственности.", "Учитывай погоду: гололёд, сильный ветер, гроза и мороз могут требовать изменить или остановить работы.", "По окончании работ убирай место: пролитое масло и нефть, мусор, инструмент. Порядок это профилактика травм.", "Проверяй, что инструкции на рабочих местах актуальны, доступны и понятны людям.", "Самые опасные операции планируй на время, когда бригада свежая, а не в конец смены."], ["Огневые, газоопасные работы и работы в замкнутых пространствах только по наряду-допуску, после выполнения всех подготовительных мероприятий.", "Перед пуском или остановкой оборудования сверь схему, положение арматуры и порядок операций с инструкцией. Не работай по памяти.", "Сероводород смертельно опасен: при сигнале газоанализатора действуй по плану. Не заходи в загазованную зону спасать без изолирующего аппарата, станешь вторым пострадавшим.", "Предохранительные клапаны, защиты и блокировки не отключай «на время». Вывод защиты оформляется только по установленному порядку.", "Держи параметры в пределах режимной карты. Любое отклонение фиксируй и докладывай сразу, не жди, что оно пройдёт само.", "Пропуск на фланце, запах нефти или газа повод ограничить доступ, остановить работы рядом и сообщить. Находящееся под давлением не подтягивай.", "Перед ремонтом оборудование должно быть отключено, освобождено от продукта, давление сброшено, отсечено заглушками. Проверь по схеме.", "Газоанализаторы проверяй по графику и перед работой. Неповеренный или неисправный прибор считай отсутствующим.", "Статическое электричество на нефтепродуктах: заземление при наливе и приёме, соблюдение скоростей по инструкции.", "Резервуары и ёмкости: уровень, температура и отбор проб только по регламенту и искробезопасным инструментом.", "Знай и тренируй с бригадой план ликвидации аварий: пути эвакуации, места сбора, кто за что отвечает.", "В аварии сначала безопасность людей: оповестить, вывести, отключить, доложить. Спасение оборудования потом.", "Перед работами проверь, что у исполнителей действующие допуски и они знают план работ и опасные факторы.", "При подозрении на утечку используй газоанализатор, а не нос: при высокой концентрации запах сероводорода перестаёт ощущаться.", "Не допускай переполнения сепараторов и ёмкостей: это путь к разливу и пожару.", "Следи, чтобы дренажи, свечи и отводы не были засорены или замёрзли, особенно зимой.", "Зимой проверяй обогрев и теплоизоляцию трубопроводов и арматуры: замёрзший продукт может разорвать трубу.", "Арматура на аварийных линиях должна быть доступна, исправна, обозначена и регулярно проверяться на проворачивание.", "Любое изменение схемы или режима согласовывай и оформляй. «Временные» решения без оформления опасны.", "Перед запуском после ремонта убедись: заглушки сняты, люки закрыты, люди выведены, запуск согласован.", "Следи за коррозией и состоянием трубопроводов, швов и опор. Свищи и потения фиксируй и докладывай.", "На насосах и компрессорах контролируй подшипники, уплотнения, вибрацию и температуру: отклонение ранний сигнал неисправности.", "Отбор проб проводи по порядку: правильная позиция, СИЗ, при необходимости газозащита, с наветренной стороны.", "Знай, где аварийные остановы и отсекающая арматура, умей ими пользоваться и держи доступ к ним свободным.", "Не допускай накопления нефтешлама и разлитой нефти на площадке: это пожароопасность и вред природе.", "При разливе: остановить источник, ограничить доступ, исключить искры, оповестить, собрать сорбентами по инструкции.", "При утечке газа уходи из опасной зоны против ветра или перпендикулярно ему, в сторону от источника.", "В замкнутые пространства только с анализом воздуха, вентиляцией, страховкой и наблюдающим снаружи.", "Следи, чтобы маркировка труб и оборудования была читаема и соответствовала схеме.", "Следи за исправностью факельной системы и отсутствием жидкости в факельной линии.", "Любое срабатывание защиты или сигнализации разбирай: причину нужно найти и устранить, а не просто сбросить сигнал.", "Перед выводом оборудования в ремонт сверь план, схему отключения, ответственных и меры безопасности вместе с исполнителями."], ["Знай, где на участке огнетушители, пожарные краны и пути эвакуации, и держи подходы к ним свободными.", "Огнетушитель: проверь пломбу, давление по индикатору и срок проверки. Просроченный меняй, а не оставляй висеть.", "При возгорании сначала сообщи и организуй эвакуацию. Тушить начинай, только если это безопасно и есть путь отхода.", "Огневые работы только по наряду-допуску, с очисткой места от горючего и наблюдением после завершения работ.", "Курение только в отведённых местах. Проверь, что рядом с нефтепродуктами нет курящих и источников искр.", "Не загромождай выходы и проходы к пожарному оборудованию ящиками, материалами и тележками.", "Промасленная ветошь может самовозгореться: собирай в закрытые металлические ёмкости и вовремя вывози.", "Во взрывоопасных зонах только оборудование соответствующего исполнения. Самодельные удлинители и переноски там недопустимы.", "Пары нефти тяжелее воздуха и скапливаются внизу: колодцы, приямки и лотки зоны повышенной опасности.", "Системы пожарной сигнализации и пожаротушения не отключай без оформления, о неисправности сообщай сразу.", "Проведи с бригадой пять минут: где ближайший огнетушитель, чем он тушит, куда эвакуироваться. Тренироваться лучше в спокойную смену.", "Электроустановки под напряжением и горящие нефтепродукты водой не тушат. Знай, какое средство для чего подходит.", "Раз в смену осматривай пожарное оборудование на участке: огнетушители на местах, пломбы целы, доступ свободен.", "Знай, какие огнетушители подходят для нефтепродуктов, электроустановок и твёрдых материалов, и чем тушить нельзя.", "Порядок с огнетушителем: сорвать пломбу, выдернуть чеку, направить на очаг, нажать рычаг. Струю направляй на основание пламени.", "Горючие жидкости храни только в предназначенных маркированных ёмкостях, а не в случайной таре.", "Проверяй молниезащиту и заземление резервуаров, ёмкостей и трубопроводов по графику.", "Контролируй нагретые поверхности и оборудование рядом с возможными горючими парами: изоляция и защита должны быть целы.", "Не допускай накопления горючего мусора, сухой травы и пролитого масла вокруг оборудования.", "Транспорт на территории объекта: только в разрешённых зонах, с искрогасителями там, где это требуется.", "Телефоны и любое искрящее оборудование во взрывоопасных зонах только во взрывозащищённом исполнении.", "Обогреватели в бытовках не оставляй без присмотра и не накрывай, используй только исправные.", "Периодически проверяй работоспособность пожарных насосов, гидрантов и запасов воды или пенообразователя.", "Эвакуационное освещение и указатели должны работать. Проверяй их, особенно перед ночными сменами.", "На каждом участке на видном месте должны быть план эвакуации и телефоны экстренных служб, и люди должны их знать.", "В бытовках не складируй баллоны с газом и горючие жидкости, держи их вдали от нагревательных приборов.", "Баллоны с газом храни и перевози закреплёнными, с колпаками, вдали от тепла и огня. Кислород отдельно от горючих газов.", "Перед работами с открытым пламенем заранее подготовь первичные средства пожаротушения в зоне работ.", "Почувствовал запах газа, дыма или нефти: исключи источники искр и огня, покинь зону и сообщи.", "Сработала пожарная сигнализация: считай, что это пожар, пока не доказано обратное, и действуй по плану эвакуации.", "После тушения проверь, нет ли повторного воспламенения и перекрыт ли источник топлива, затем доложи.", "Раз в квартал проводи на своей смене учебную эвакуацию или тренировку и разбирай ошибки."], ["При несчастном случае сначала оцени опасность для себя: газ, напряжение, движущиеся механизмы. Потом зови помощь и вызывай скорую (103 или 112).", "Человек без сознания и не дышит или дышит ненормально: вызывай скорую и начинай непрямой массаж сердца в центре грудной клетки, около 100–120 нажатий в минуту.", "Сильное кровотечение: прямое давление на рану плотной повязкой. Если не помогает, жгут выше раны, с отметкой времени наложения.", "Ожог: охлаждай проточной прохладной водой 10–20 минут, накрой чистой повязкой. Пузыри не прокалывай, жирами не мажь.", "Поражение током: сначала обесточь или отведи источник сухим непроводящим предметом, потом оценивай состояние и вызывай скорую.", "Отравление газом, в том числе сероводородом: вынос на свежий воздух только в защите или силами спасателей с аппаратом. Дальше скорая и сообщение, чем отравился.", "При подозрении на травму позвоночника (падение с высоты, удар) без необходимости не перемещай, обеспечь неподвижность, дождись скорую.", "Переохлаждение: в тепло, снять мокрую одежду, укрыть, дать тёплое сладкое питьё, если в сознании. Не растирай.", "Тепловой удар: в тень, ослабить одежду, охлаждать, давать воду небольшими порциями. При спутанном сознании вызывай скорую.", "Знай, где аптечки на участке, и регулярно проверяй комплектность и сроки годности.", "Химия или частицы в глазу: промывай чистой водой, при химическом ожоге не меньше 10–15 минут, затем к врачу.", "Не оставляй пострадавшего одного, следи за дыханием и сознанием. Записывай время и что делал, чтобы передать врачам.", "Проверь, что на смене есть обученные первой помощи люди, и что все знают, где аптечка и телефоны экстренных служб.", "Вызывая 103 или 112, сообщи: что случилось, где находитесь (адрес и ориентиры), сколько пострадавших и в каком они состоянии.", "Встреть скорую у въезда или поручи это человеку: на промплощадке ориентироваться трудно.", "Перелом: обездвижь повреждённую конечность, не вправляй, открытую рану закрой чистой повязкой.", "Рану промой чистой водой, обработай края антисептиком, наложи стерильную повязку. Глубокую или обширную рану покажи врачу.", "Инородное тело в ране не извлекай: зафиксируй повязкой и вызывай помощь.", "Носовое кровотечение: наклони голову вперёд, зажми крылья носа на 10 минут, можно приложить холодное.", "Обморок: уложи, приподними ноги, обеспечь доступ воздуха, проверь дыхание. Не приходит в сознание: вызывай скорую.", "Судороги: убери предметы вокруг, подложи мягкое под голову, не удерживай и ничего не вставляй в рот, засеки время.", "Подозрение на инфаркт или инсульт: срочно скорая, обеспечь покой, расстегни тесную одежду.", "Боль в груди, затруднённое дыхание, онемение лица или руки: не жди, вызывай скорую.", "Химический ожог кожи: сними загрязнённую одежду и смывай обильно водой не менее 15–20 минут.", "Отравление дымом: вынеси на воздух, вызови скорую, не оставляй одного.", "Обморожение: перенеси в тепло, согревай постепенно, не растирай, наложи сухую повязку и обратись к врачу.", "Пострадавшему в сознании говори спокойно и спрашивай о самочувствии. Спокойствие помогающего передаётся.", "Придерживайся порядка: безопасность, сознание, дыхание, кровотечение, вызов помощи, дальнейший уход.", "Аллергическая реакция с затруднением дыхания или отёком лица: вызывай скорую немедленно.", "Защищай себя при оказании помощи: перчатки, при возможности маска и очки, особенно при контакте с кровью.", "Раз в год освежай навыки: непрямой массаж сердца и наложение жгута на тренажёре или с инструктором.", "Без указания врача не давай пострадавшему лекарств. Еду и питьё давай, только когда это уместно, например воду при тепловом ударе."], ["Считай любое электрооборудование находящимся под напряжением, пока не убедился: отключено, заземлено, вывешен плакат «Не включать».", "Работы на электроустановках только по наряду и допуску, исполнители должны иметь нужную группу по электробезопасности.", "Перед использованием переносного электроинструмента проверь кабель, вилку, корпус и заземление или двойную изоляцию.", "Электроинструмент с повреждённой изоляцией и самодельные переноски не используй, особенно во влажных местах и на открытых площадках.", "В сырых местах и на открытых площадках применяй УЗО и электрозащитные средства с действующим сроком проверки.", "Перед применением диэлектрических перчаток, ковриков и инструмента проверь штамп испытания и внешний вид. Просроченные не используй.", "Если не уверен в схеме или не имеешь допуска, не включай и не отключай аппараты. Вызови электротехнический персонал.", "Плакаты и блокировки не снимай и не обходи. «Временно запитать» частая причина несчастных случаев.", "Упавший провод: не приближайся, обозначь опасную зону, вызови аварийную службу и помни про шаговое напряжение.", "Влажные руки, одежда и обувь повышают риск поражения током. С электрооборудованием в таком состоянии не работай.", "Сопротивление заземления проверяют по графику. Уточни, когда делали последнее измерение на твоём участке.", "Не перегружай удлинители и розетки. Нагрев вилки, запах и искрение повод отключить и сообщить электрикам.", "Знай свою группу по электробезопасности и границы допуска: что можно самому, что только с электриком.", "Перед включением оборудования после ремонта убедись: люди выведены, заземления сняты, кожухи на месте.", "Не прокладывай кабели по полу в проходах и местах движения транспорта без защиты.", "Не пользуйся оборудованием с оголёнными токоведущими частями, открытыми щитами и повреждёнными корпусами.", "Не ставь вместо предохранителей «жучки» и не увеличивай номинал автоматов без расчёта.", "Вокруг опасных мест ставь знаки и ограждения, особенно у открытых распределительных устройств.", "При грозе прекращай работы на открытых электроустановках и на высоте, укройся в безопасном месте.", "Выключатели и автоматы маркируй. Неподписанный щит повод остановиться и выяснить.", "Работай при снятом напряжении, если это возможно, а не под напряжением.", "После отключения проверь отсутствие напряжения указателем и установи заземление, только потом работай.", "Кабельные вводы и уплотнения во взрывоопасных зонах проверяй на целостность: нарушение приводит к искрению.", "Диэлектрические средства защиты храни в специальных местах и не бросай где попало.", "Человека под напряжением не касайся голыми руками: сначала отключи питание или отведи источник сухим непроводящим предметом.", "Не оставляй включёнными обогреватели и электроплитки без присмотра и вблизи горючего.", "Следи за освещением и проводкой на площадках: влага, мороз и вибрация быстро разрушают соединения.", "Передвижные электроустановки (генераторы, сварочные аппараты) подключай по правилам: заземление, защита, исправные кабели.", "Перед сваркой проверь заземление, кабели и электрододержатель и работай в защитной одежде.", "Нагрев электродвигателя, запах гари, повышенный гул признаки неисправности. Остановить и вызвать электриков.", "Записывай в журнал проверки изоляции, заземления и средств защиты и сроки следующей проверки.", "Не допускай посторонних к электрощитам: двери закрывай, ключи храни у ответственного."], ["Начинай смену с короткой планёрки: цели, опасные работы, кто чем занят. Пять минут экономят часы.", "Ставь задачи конкретно: что, к какому сроку, как проверить результат. Не «посмотри», а «до 14:00 проверь уровень и запиши в журнал».", "Записывай в тот же момент, что сделано и что передаёшь следующей смене. Память подводит, записи нет.", "Сам контролируй главное: безопасность, режим, журналы. Остальное делегируй и проверяй выборочно.", "Хвали за конкретное и вовремя. Замечание делай по сути и лично, без публичного унижения.", "Следи за сроками заранее: поверки, инструктажи, тренировки. Работай с запасом, а не в день срока.", "Умей говорить «нет» работе, которую нельзя выполнить безопасно. Это сила мастера, а не слабость.", "Готовь замену: учи нескольких людей одной операции, чтобы смена не зависела от одного специалиста.", "На обходе слушай, смотри и нюхай: звук, вибрация, температура, запах. Отклонения замечает тот, кто смотрит внимательно.", "Проблему приноси руководству вместе с вариантом решения и сроком, а не только жалобой.", "Береги команду: следи за отдыхом, не ставь на смены подряд без нужды, замечай усталость и выгорание.", "Раз в неделю выделяй полчаса на разбор: что не получилось, почему, что поменять. Малые улучшения за год дают большой эффект.", "Планируй день по важности, а не по срочности: сначала безопасность и критичные задачи, потом остальное.", "Назначай ответственных за каждую задачу и проверяй исполнение в течение смены, а не в конце недели.", "Заранее предупреждай следующую смену о проблемах и незавершённых работах: передача информации половина эффективности.", "Веди список повторяющихся проблем: если одно и то же ломается снова, ищи причину, а не только чини.", "Хороший мастер знает оборудование участка: схему, режимы, типичные отказы. Изучай по инструкциям и у коллег.", "Не бойся спрашивать опытных операторов: они часто знают участок лучше, а уважение к опыту укрепляет команду.", "Поговори с людьми перед сменой: настроение, самочувствие, вопросы. Это снижает риск ошибок.", "Будь примером: соблюдай правила сам, и люди последуют. Нарушающий мастер подрывает культуру безопасности.", "Решай конфликты сразу и на фактах, не откладывай. Накопленное недовольство ухудшает работу смены.", "Оценивай смену по простым показателям: безопасность, режим, выполнение задач, порядок на участке.", "Для критичных операций вводи двойной контроль: один делает, другой проверяет.", "Делай фото, схемы и пометки по сложным местам участка: это помогает новичкам.", "Не перегружай себя мелочами: расставь приоритеты, остальное делегируй и задай сроки.", "Говори кратко и по делу: чёткая команда в аварии стоит многого.", "Планируй отпуска, обучение и проверки знаний заранее, чтобы смена не осталась без нужного специалиста.", "Обновляй график и списки людей в приложении, чтобы напоминания были точными.", "Благодари команду за хорошую работу вслух. Признание мотивирует сильнее, чем кажется.", "После ошибок ищи причины и меняй процесс, а не только виноватых, но за повторные нарушения спрос сохраняй.", "Учись на происшествиях: читай разборы по отрасли и применяй выводы на своём участке.", "Береги себя: сон, питание и отдых. Уставший мастер принимает худшие решения."]];
 const TC=[['🦺','Охрана труда'],['🛢️','Промышленная безопасность'],['🔥','Пожарная безопасность'],['🩹','Первая помощь'],['⚡','Электробезопасность'],['⭐','Хороший мастер']];
 function tipsBlock(){const t=today(),n=Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/DAY),N=TIPS[0].length*6;
@@ -129,7 +544,7 @@ function upd(){if(!D)return;const sy=window.scrollY,py=D.cy+sy;D.row.style.trans
 let n=0;D.rows.forEach((o,i)=>{if(i!==D.idx&&o.top+o.h/2<py)n++});D.nw=n;
 D.rows.forEach((o,i)=>{if(i===D.idx)return;let v=0;if(n>D.idx&&i>D.idx&&i<=n)v=-D.h;else if(n<D.idx&&i>=n&&i<D.idx)v=D.h;o.el.style.transform=v?'translateY('+v+'px)':''})}
 function loop(){if(!D)return;const vh=window.innerHeight;if(D.cy<110)window.scrollBy(0,-14);else if(D.cy>vh-150)window.scrollBy(0,14);upd();requestAnimationFrame(loop)}
-document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('.dh');if(!h)return;const row=h.closest('.row');if(!row||!row.dataset.tid)return;
+document.addEventListener('pointerdown',e=>{if(!S||busy)return;const h=e.target.closest&&e.target.closest('.dh');if(!h)return;const row=h.closest('.row');if(!row||!row.dataset.tid)return;
 const sy=window.scrollY,kids=[...row.parentNode.children].filter(r=>r.dataset&&r.dataset.tid),rs=kids.map(r=>{const b=r.getBoundingClientRect();return{el:r,id:r.dataset.tid,top:b.top+sy,h:b.height}}),idx=kids.indexOf(row);
 D={row,rows:rs,idx,nw:idx,y0:e.clientY+sy,pid:e.pointerId,h:rs[idx].h+6,cy:e.clientY};
 rs.forEach(o=>o.el.classList.add('shift'));row.classList.add('drag');
@@ -138,15 +553,267 @@ e.preventDefault();loop()});
 document.addEventListener('pointermove',e=>{if(!D||e.pointerId!==D.pid)return;D.cy=e.clientY;upd()});
 function end(e,ok){if(!D||e.pointerId!==D.pid)return;const d=D;D=null;
 d.rows.forEach(o=>{o.el.style.transform='';o.el.classList.remove('shift')});d.row.classList.remove('drag');
-if(ok&&d.nw!==d.idx){const ids=d.rows.map(o=>o.id),mv=ids.splice(d.idx,1)[0];ids.splice(d.nw,0,mv);
+if(ok&&S&&!busy&&d.nw!==d.idx){const ids=d.rows.map(o=>o.id),mv=ids.splice(d.idx,1)[0];ids.splice(d.nw,0,mv);
 ids.forEach((id,k)=>{const t=S.tasks.find(q=>q.id==id);if(t)t.ord=k+1});save();render()}}
 document.addEventListener('pointerup',e=>end(e,true));
 document.addEventListener('pointercancel',e=>end(e,false))})();
-function briefCounts(){let red=0,yel=0;const f=d=>{if(d<0)red++;else if(d<=10)yel++};S.briefs.forEach(b=>{if((b.people||[]).length)b.people.forEach(p=>f(ndays(p.last,b.days)));else f(diff(b))});return{red,yel}}
-function appBadge(){try{const c=briefCounts(),n=c.red+c.yel;if(navigator.setAppBadge){if(n)navigator.setAppBadge(n).catch(()=>{});else if(navigator.clearAppBadge)navigator.clearAppBadge().catch(()=>{})}}catch(e){}}
-function badgeCard(){const c=briefCounts(),st=(typeof Notification!='undefined')?Notification.permission:'none',sup=!!navigator.setAppBadge;
-return `<h2>🔴 Значок на иконке</h2><div class="card"><p>Число на иконке: <b>${c.red+c.yel}</b><br><small>просрочено инструктажей: ${c.red}, подходит в ближайшие 10 дней: ${c.yel}</small></p>${!sup?'<small>Значок на иконке работает только в приложении, установленном на экран «Домой» из Safari (iOS 16.4 и новее).</small>':st=='granted'?'<small>Значок включён. Число обновляется, когда ты открываешь приложение. Цвет значка на иконке iPhone всегда красный, а жёлтое и красное число видно на вкладке «Инструкт.».</small>':'<button class="p" data-a="bgon">Включить значок</button><small>iPhone попросит разрешить уведомления: это нужно только для значка.</small>'}</div>`}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)appBadge()});
+function briefingWarning(){return Number.isInteger(S.warn)&&S.warn>=1&&S.warn<=365?S.warn:14}
+function briefingSchedule(){
+ const dates=Object.create(null),events=[];
+ const add=(id,last,days)=>{const date=iso(addd(last,days));if(/^\d{4}-\d{2}-\d{2}$/.test(date)){dates[date]=(dates[date]||0)+1;events.push({id,due:date})}};
+ for(const b of S.briefs){if((b.people||[]).length)b.people.forEach(p=>add('b:'+b.id+'|p:'+p.id,p.last,b.days));else add('b:'+b.id,b.last,b.days)}
+ return {dates,events}
+}
+function briefCounts(){let red=0,yel=0;const warn=briefingWarning(),f=d=>{if(d<0)red++;else if(d<=warn)yel++};S.briefs.forEach(b=>{if((b.people||[]).length)b.people.forEach(p=>f(ndays(p.last,b.days)));else f(diff(b))});return{red,yel}}
+// PWA-only local services. No backend, network SDK, raw names, or credentials in notice cache.
+const WEB_PREF='pm-web-prefs-v13', WEB_DEADLINE='pm-web-deadline-v13', WEB_LIMIT=15000;
+const defaultWebPrefs={theme:'system',large:false,alerts:true,sound:true,vibration:true,badge:true,daily:false};
+let webStatus='',webAlertStatus='',registration=null,installPrompt=null,updateAvailable=false,audioContext=null;
+let alertQueue=Promise.resolve(),alertGeneration=0,tokenSignature='',tokenEvents=null,summarySignature='',lastVisibleCount=null,storageWarning=false;
+const mediaDark=typeof matchMedia==='function'?matchMedia('(prefers-color-scheme: dark)'):null;
+function readPrefs(){
+ let p={};try{p=JSON.parse(localStorage.getItem(WEB_PREF)||'{}')||{}}catch(e){}
+ const out={...defaultWebPrefs};for(const k of ['large','alerts','sound','vibration','badge','daily'])if(typeof p[k]==='boolean')out[k]=p[k];
+ if(['system','light','dark'].includes(p.theme))out.theme=p.theme;
+ return out
+}
+function writePrefs(changes){
+ const p={...readPrefs(),...changes};localStorage.setItem(WEB_PREF,JSON.stringify(p));return p
+}
+function notifyPermission(){try{return typeof Notification!=='undefined'?Notification.permission:'unsupported'}catch(e){return 'unsupported'}}
+function installedPWA(){return !!((typeof matchMedia==='function'&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone)}
+function dateDay(s){return Date.parse(s+'T00:00:00Z')/DAY}
+function dayString(n){return new Date(n*DAY).toISOString().slice(0,10)}
+function cleanNoticeState(raw){
+ if(!raw)return null;try{const a=JSON.parse(raw);
+  if(!a||a.v!==1||!Number.isInteger(a.warn)||a.warn<1||a.warn>365||!a.events||!a.history||!validObj(a.events)||!validObj(a.history)||typeof a.secret!=='string'||unb64(a.secret).length!==32)return null;
+  const events=Object.create(null),history=Object.create(null);
+  if(Object.keys(a.events).length>WEB_LIMIT||Object.keys(a.history).length>WEB_LIMIT*2)return null;
+  for(const [k,d] of Object.entries(a.events)){if(!/^[A-Za-z0-9+/]{43}=$/.test(k))return null;events[k]=dateStr(d)}
+  for(const [k,m] of Object.entries(a.history)){if(!/^[A-Za-z0-9+/]{43}=$/.test(k)||!Array.isArray(m)||m.length!==2||!Number.isInteger(m[0])||m[0]<0||m[0]>3||!Number.isInteger(m[1]))return null;history[k]=m}
+  return {v:1,secret:a.secret,events,history,warn:a.warn,initialized:a.initialized===true,daily:typeof a.daily==='string'?a.daily:''}
+ }catch(e){return null}
+}
+function readNoticeState(){try{return cleanNoticeState(localStorage.getItem(WEB_DEADLINE))}catch(e){return null}}
+function newNoticeState(){return {v:1,secret:b64(randomBytes(32)),events:Object.create(null),history:Object.create(null),warn:14,initialized:false,daily:''}}
+function writeNoticeState(a){try{const raw=JSON.stringify(a);if(localStorage.getItem(WEB_DEADLINE)!==raw)localStorage.setItem(WEB_DEADLINE,raw);if(storageWarning)webAlertStatus='';storageWarning=false;return true}catch(e){storageWarning=true;webAlertStatus='Недостаточно места для истории оповещений. Сохраните резервную копию. Сигналы не повторяются до сохранения истории.';return false}}
+function evaluateDeadlines(events,old,todayISO,warn,quiet){
+ const now=dateDay(todayISO),history=Object.create(null);let red=0,yel=0,newOverdue=0,newUpcoming=0;
+ for(const [token,m] of Object.entries(old))if(m[1]>=now-730)history[token]=m.slice();
+ for(const [token,due] of Object.entries(events)){
+  const d=dateDay(due)-now,stage=d<0?2:d<=warn?1:0,mark=history[token]||[0,now];
+  if(stage===2){red++;if(!(mark[0]&2)&&!quiet)newOverdue++;mark[0]|=3}
+  else if(stage===1){yel++;if(!(mark[0]&1)&&!quiet)newUpcoming++;mark[0]|=1}
+  mark[1]=now;history[token]=mark;
+ }
+ // Bound retained removed history, never discard active records.
+ const inactive=Object.keys(history).filter(k=>!own(events,k)).sort((a,b)=>history[b][1]-history[a][1]);
+ for(const k of inactive.slice(WEB_LIMIT))delete history[k];
+ return {history,red,yel,newOverdue,newUpcoming}
+}
+async function tokenizeDeadlines(rows,secret){
+ if(rows.length>WEB_LIMIT)throw Error('Слишком много сроков для локальной истории.');
+ const sig=secret+'|'+JSON.stringify(rows);
+ if(sig===tokenSignature&&tokenEvents)return tokenEvents;
+ const k=await crypto.subtle.importKey('raw',unb64(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+ const events=Object.create(null);
+ // Process in batches to avoid a large concurrent crypto queue.
+ for(let i=0;i<rows.length;i+=100){
+  const batch=rows.slice(i,i+100),ids=await Promise.all(batch.map(r=>crypto.subtle.sign('HMAC',k,bytes.encode('PM-WEB-DUE|1|'+r.id+'|'+r.due))));
+  batch.forEach((r,j)=>{events[b64(new Uint8Array(ids[j]))]=r.due})
+ }
+ tokenSignature=sig;tokenEvents=events;return events
+}
+function browserLock(name,fn){return navigator.locks&&typeof navigator.locks.request==='function'?navigator.locks.request(name,fn):Promise.resolve().then(fn)}
+function badgeMessageWeb(p){
+ const allowed=notifyPermission();
+ if(!p.badge)return 'Счётчик отключён.';
+ if(typeof navigator.setAppBadge==='function')return allowed==='granted'?'Число передаётся поддерживаемому рабочему столу.':'Число рассчитано. Разрешите уведомления для отображения на иконке.';
+ return 'Этот браузер не предоставляет API числового значка. При разрешении уведомлений используется тихое уведомление с числом; рабочий стол может показывать точку.'
+}
+function updateWebControls(){
+ const p=readPrefs(),el=document.getElementById('web-alert-state'),b=document.getElementById('web-badge-state'),c=document.getElementById('web-count');
+ if(el)el.textContent=(webAlertStatus||webStatus|| (notifyPermission()==='granted'?'Уведомления разрешены.':'Разрешите уведомления браузера для системных сигналов.'));
+ if(b)b.textContent=badgeMessageWeb(p);if(c&&lastVisibleCount)c.textContent='Просрочено: '+lastVisibleCount.red+' · Приближаются сроки: '+lastVisibleCount.yel;
+}
+async function getWebRegistration(){
+ if(registration&&registration.active)return registration;
+ try{if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistration();if(r&&r.active){registration=r;return r}}}catch(e){}
+ return null
+}
+async function sendNotice(title,body,options={}){
+ if(notifyPermission()!=='granted')return false;
+ try{
+  const reg=await getWebRegistration();if(!reg)return false;
+  await reg.showNotification(title,{body,icon:'./icon-192.png',badge:'./icon-192.png',...options});return true
+ }catch(e){return false}
+}
+async function applyWebBadge(red,yel,p){
+ const count=red+yel;lastVisibleCount={red,yel};const active=p.badge;
+ if(typeof navigator.setAppBadge==='function'){
+  try{if(active&&count)await navigator.setAppBadge(count);else if(typeof navigator.clearAppBadge==='function')await navigator.clearAppBadge();else await navigator.setAppBadge(0)}catch(e){}
+  // Never leave an old Android/browser summary if native badging becomes available.
+  const r=await getWebRegistration();try{if(r)(await r.getNotifications({tag:'pm-web-summary'})).forEach(n=>n.close())}catch(e){}
+  return
+ }
+ const sig=(active?red+':'+yel:'off')+'|'+notifyPermission();
+ if(sig===summarySignature)return;
+ const r=await getWebRegistration();
+ try{
+  if(r){const existing=await r.getNotifications({tag:'pm-web-summary'});
+   if(!active||!count||notifyPermission()!=='granted'){existing.forEach(n=>n.close());summarySignature=sig;return}
+   const body='Просрочено: '+red+' · Приближаются сроки: '+yel;
+   if(existing.some(n=>n.body===body)){summarySignature=sig;return}
+   const ok=await sendNotice('Сроки инструктажей · '+count,body,{tag:'pm-web-summary',silent:true,data:{kind:'summary'}});
+   if(ok)summarySignature=sig
+  }
+ }catch(e){}
+}
+function armAudio(){
+ if(!readPrefs().sound)return;
+ try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;if(!audioContext)audioContext=new A();if(audioContext.state==='suspended')audioContext.resume().catch(()=>{})}catch(e){}
+}
+function localBeep(){
+ try{if(!audioContext||audioContext.state!=='running')return false;
+  const now=audioContext.currentTime,osc=audioContext.createOscillator(),gain=audioContext.createGain();
+  osc.type='sine';osc.frequency.setValueAtTime(740,now);osc.frequency.setValueAtTime(940,now+.15);
+  gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(.12,now+.025);gain.gain.exponentialRampToValueAtTime(.001,now+.32);
+  osc.connect(gain);gain.connect(audioContext.destination);osc.start(now);osc.stop(now+.34);return true
+ }catch(e){return false}
+}
+async function deadlineSignal(red,yel,p,test=false,daily=false){
+ const title=test?'Проверка уведомлений':daily?'Помощник Мастера — напоминание':red?'Новая просрочка инструктажей':'Приближаются сроки инструктажей';
+ const body=test?'Проверьте звук и вибрацию.':daily?'Проверьте сроки инструктажей, поверок и задачи.':'Новых просрочек: '+red+' · Приближаются сроки: '+yel;
+ const opts={tag:test?'pm-web-test':daily?'pm-web-daily':'pm-web-deadline',silent:!p.sound,renotify:true,data:{kind:test?'test':'alert'}};
+ if(p.sound&&p.vibration)opts.vibrate=[200,100,200];
+ if(p.sound&&!p.vibration)opts.vibrate=[];
+ const ok=await sendNotice(title,body,opts);
+ let beep=false,vib=false;
+ if(!ok&&p.sound)beep=localBeep();
+ if(p.vibration&&(!ok||!p.sound)&&typeof navigator.vibrate==='function'){try{vib=navigator.vibrate([200,100,200])}catch(e){}}
+ webAlertStatus=title+'. '+body+' '+(ok?'Системное уведомление отправлено.':beep||vib?'Локальный сигнал в открытом приложении.':'Системный сигнал недоступен. Проверьте разрешения и попробуйте ещё раз.');
+ updateWebControls();showAlertBanner(title,body,p,test);
+}
+function showAlertBanner(title,body,p,test){
+ const el=document.getElementById('web-alert-banner');if(!el)return;
+ el.hidden=false;el.textContent=title+' — '+body;el.setAttribute('role','status');
+ setTimeout(()=>{if(el.textContent===title+' — '+body)el.hidden=true},9000)
+}
+async function processDeadlines(payload=null,active=()=>true){
+ const p=readPrefs();
+ let a=readNoticeState();if(!a)a=newNoticeState();
+ if(payload){
+  try{a.events=await tokenizeDeadlines(payload.events,a.secret);a.warn=payload.warn}
+  catch(e){webAlertStatus='Слишком много записей или недоступна история. Счётчик рассчитывается при открытии.';await applyWebBadge(payload.red,payload.yel,p);updateWebControls();return}
+ }
+ if(!active())return;
+ // No saved schedule means there is no verified data to process while locked.
+ if(!p.alerts&&!p.badge&&!p.daily){try{localStorage.removeItem(WEB_DEADLINE)}catch(e){}await applyWebBadge(payload?payload.red:0,payload?payload.yel:0,p);updateWebControls();return}
+ if(!payload&&!a.initialized){await applyWebBadge(0,0,p);updateWebControls();return}
+ const day=iso(today()),quiet=!a.initialized||!p.alerts;
+ const result=evaluateDeadlines(a.events,a.history,day,a.warn,quiet);
+ a.history=result.history;a.initialized=true;
+ const daily=p.daily&&new Date().getHours()>=8&&a.daily!==day;
+ if(daily)a.daily=day;
+ // Persist marks before signaling, and only signal after successful storage.
+ const committed=writeNoticeState(a);
+ await applyWebBadge(result.red,result.yel,p);
+ if(committed&&readPrefs().alerts&&(result.newOverdue||result.newUpcoming))await deadlineSignal(result.newOverdue,result.newUpcoming,readPrefs());
+ if(committed&&daily&&readPrefs().daily)await deadlineSignal(0,0,readPrefs(),false,true);
+ updateWebControls()
+}
+function queueWebAlerts(payload=null){
+ const gen=++alertGeneration;
+ alertQueue=alertQueue.catch(()=>{}).then(()=>browserLock('pm-web-deadline-v13',async()=>{if(gen!==alertGeneration)return;await processDeadlines(payload,()=>gen===alertGeneration)})).catch(()=>{webAlertStatus='Не удалось проверить сроки. Откройте приложение после сохранения записей.';updateWebControls()});
+ return alertQueue
+}
+function appBadge(){
+ if(!cryptoReady()||pending||!writeOK||sourceChanged)return;
+ if(S){const s=briefingSchedule(),c=briefCounts();queueWebAlerts({events:s.events,warn:briefingWarning(),red:c.red,yel:c.yel})}
+ // Don't overwrite a saved schedule with an empty or unverified vault while locked.
+ else queueWebAlerts()
+}
+function webOptionsCard(){
+ const p=readPrefs(),c=briefCounts(),hasBadging=typeof navigator.setAppBadge==='function';
+ const toggle=(k,label)=>'<button data-a="web-toggle" data-k="'+k+'" aria-pressed="'+p[k]+'">'+(p[k]?'✓  ':'')+label+': '+(p[k]?'вкл.':'выкл.')+'</button>';
+ return '<div class="card settings-card"><h3>Оповещения о сроках</h3><p id="web-count">Просрочено: '+c.red+' · Приближаются сроки: '+c.yel+'</p><p>Проверка при входе, сохранении и во время работы приложения. Каждый новый переход в предупреждение или просрочку подаёт сигнал один раз.</p><div class="choice-row">'+toggle('alerts','Оповещения')+toggle('sound','Звук')+toggle('vibration','Вибрация')+'</div><button class="p full" data-a="web-permission">Разрешить уведомления</button><button class="full" data-a="web-test">Проверить сигнал</button><p id="web-alert-state" role="status">'+esc(webAlertStatus||'Параметры звука и вибрации зависят от браузера и телефона.')+'</p><small>Без сервера проверка при полностью закрытом приложении не гарантируется. iPhone требует установку на экран «Домой» для системных уведомлений. Вибрация доступна не на всех устройствах.</small></div><div class="card settings-card"><h3>Число на иконке</h3><div class="choice-row">'+toggle('badge','Счётчик')+'</div><p id="web-badge-state">'+esc(badgeMessageWeb(p))+'</p>'+(!hasBadging?'<small>На Android возможна только точка или число уведомлений. Внутри приложения точное число сохраняется.</small>':'')+'</div><div class="card settings-card"><h3>Ежедневное напоминание</h3><div class="choice-row">'+toggle('daily','Напоминание в 08:00')+'</div><p>Срабатывает при открытом приложении либо при первом открытии после 08:00.</p></div><div class="card settings-card"><h3>Напоминания в календаре телефона</h3><p>Экспортируйте будущие даты инструктажей в календарь, чтобы он мог напоминать при закрытом веб-приложении. Фамилии не экспортируются. При изменении сроков обновите отдельный календарь; старый файл не изменяется автоматически.</p><button class="full" data-a="calendar-export">Скачать календарь (.ics)</button></div>'
+}
+async function webPermission(){
+ if(typeof Notification==='undefined'){webAlertStatus='Уведомления недоступны. На iPhone установите приложение на экран «Домой» из Safari.';updateWebControls();return}
+ try{
+  if(Notification.permission==='denied'){webAlertStatus='Уведомления заблокированы. Разрешите их в настройках браузера или телефона.'}
+  else{const x=await Notification.requestPermission();webAlertStatus=x==='granted'?'Уведомления разрешены. Нажмите «Проверить сигнал».':'Разрешение не получено.'}
+  summarySignature='';appBadge();updateWebControls()
+ }catch(e){webAlertStatus='Разрешение недоступно в этом режиме. Откройте установленное приложение.';updateWebControls()}
+}
+function webToggle(k){
+ if(!['alerts','sound','vibration','badge','daily'].includes(k))return;
+ try{const p=readPrefs(),next=writePrefs({[k]:!p[k]});summarySignature='';
+  // When reenabling alerts, establish a quiet baseline, rather than replaying disabled-period events.
+  if(k==='alerts'&&next.alerts){const a=readNoticeState();if(a){a.initialized=false;writeNoticeState(a)}}
+  if(k==='daily'&&next.daily&&new Date().getHours()>=8){const a=readNoticeState();if(a){a.daily=iso(today());writeNoticeState(a)}}
+  armAudio();render();appBadge()
+ }catch(e){alert('Не удалось сохранить настройки уведомлений.')}
+}
+function saveFile(text,name,mime){
+ const blob=new Blob([text],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),120000)
+}
+function foldICS(line){
+ let parts=[],chunk='',size=0;for(const c of line){const n=bytes.encode(c).length;if(size+n>75){parts.push(chunk);chunk=' ';size=1}chunk+=c;size+=n}parts.push(chunk);return parts.join('\r\n')
+}
+function calendarFile(dates,warn,now=new Date()){
+ const start=dateDay(iso(now)),end=start+365,events=Object.create(null);
+ for(const [due,num] of Object.entries(dates)){
+  const d=dateDay(due);
+  for(const [day,k] of [[d-warn,'up'],[d+1,'over']])if(day>=start&&day<=end&&(day!==start||now.getHours()<8)){
+   const a=events[day]||(events[day]={up:0,over:0});a[k]+=num
+  }
+ }
+ const stamp=now.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MasterHelper//Briefing reminders//RU','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Помощник Мастера'];
+ for(const [day,a] of Object.entries(events).sort((a,b)=>Number(a[0])-Number(b[0]))){
+  const d=dayString(Number(day)).replace(/-/g,''),uid='pm-deadline-'+d+'@master-helper.local',title=a.over?'Просрочка инструктажей':'Приближаются сроки инструктажей';
+  lines.push('BEGIN:VEVENT','UID:'+uid,'DTSTAMP:'+stamp,'DTSTART:'+d+'T080000','DTEND:'+d+'T080500','SUMMARY:'+title,'DESCRIPTION:Новых просрочек: '+a.over+'\\nПриближаются сроки: '+a.up,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:'+title,'END:VALARM','END:VEVENT')
+ }
+ lines.push('END:VCALENDAR');return {text:lines.map(foldICS).join('\r\n')+'\r\n',count:Object.keys(events).length}
+}
+function exportCalendar(){
+ if(!S)return;const d=calendarFile(briefingSchedule().dates,briefingWarning());
+ if(!d.count){webAlertStatus='Нет будущих сроков в ближайшие 365 дней.';updateWebControls();return}
+ if(!confirm('Скачать '+d.count+' дат напоминаний без фамилий? Импортируйте файл в отдельный календарь. При изменении сроков удалите или замените прежний календарь.'))return;
+ saveFile(d.text,'MasterHelper-reminders-'+iso(today())+'.ics','text/calendar;charset=utf-8');
+ webAlertStatus='Файл календаря подготовлен. Импортируйте его в календарь телефона и проверьте напоминания.';updateWebControls()
+}
+function showInstall(){
+ if(installPrompt){const p=installPrompt;installPrompt=null;p.prompt().catch(()=>{});return}
+ alert(installedPWA()?'Приложение уже открыто в установленном режиме.':'iPhone: откройте сайт в Safari → Поделиться → На экран «Домой» (при наличии включите «Открыть как веб-приложение») → Добавить.\nAndroid: откройте в Chrome → меню ⋮ → Установить приложение или Добавить на главный экран.')
+}
+async function reloadWeb(){
+ if(busy)return;busy=true;
+ try{
+  if(S){await writeTail;if(!writeOK||sourceChanged){alert('Сначала сохраните записи или отдельную резервную копию.');return}}
+  if(!confirm('Проверить обновление и перезагрузить приложение? После обновления потребуется снова ввести пароль.'))return;
+  try{const r=await getWebRegistration();if(r)await Promise.race([r.update().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,3000))])}catch(e){}
+  location.reload()
+ }finally{busy=false}
+}
+function initPWA(){
+ if(window.top!==window.self)return;
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
+ window.addEventListener('appinstalled',()=>{installPrompt=null;updateWebControls()});
+ window.addEventListener('storage',e=>{if(e.key===WEB_PREF){applyAppearance();appBadge()}});
+ document.addEventListener('pointerdown',armAudio,{passive:true});
+ if(mediaDark&&mediaDark.addEventListener)mediaDark.addEventListener('change',applyAppearance);
+ if(navigator.serviceWorker&&cryptoReady()){
+  const sw=navigator.serviceWorker;
+  sw.addEventListener('controllerchange',()=>{updateAvailable=true;const el=document.getElementById('update-state');if(el)el.textContent='Доступно обновление. Сохраните записи и обновите приложение.';summarySignature=''});
+  sw.register('./sw.js',{updateViaCache:'none'}).then(r=>{registration=r;return r.update().catch(()=>{})}).catch(()=>{webStatus='Офлайн-кэш недоступен. Откройте приложение через HTTPS.'});
+ }
+ // Timers are best-effort while the page is running, not background schedulers.
+ setInterval(()=>{if(!document.hidden){appBadge()}},60000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)appBadge()});
+ window.addEventListener('online',()=>{if(registration)registration.update().catch(()=>{})});
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
+}
 function sizeNm(){document.querySelectorAll('textarea.nm').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'})}
 document.addEventListener('input',e=>{const t=e.target;if(t.tagName=='TEXTAREA'&&t.classList.contains('nm')){t.style.height='auto';t.style.height=t.scrollHeight+'px'}});
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.tagName=='TEXTAREA'&&e.target.classList.contains('nm')){e.preventDefault();e.target.blur()}});
@@ -159,42 +826,43 @@ function sched(){return schedAll()}
 function schedAll(){const L=[];S.briefs.forEach(b=>(b.people||[]).length?b.people.forEach(p=>L.push({y:'Инструктаж',n:p.name+' — '+b.name,t:addd(p.last,b.days)})):L.push({y:'Инструктаж',n:b.name,t:nx(b)}));S.journals.forEach(j=>(j.people||[]).length?j.people.forEach(p=>L.push({y:'Журнал',n:j.name+' — '+p.name,t:addd(p.last,j.days)})):L.push({y:'Журнал',n:j.name,t:nx(j)}));S.calibs.forEach(c=>L.push({y:'Поверка',n:c.name,t:nx(c)}));return L.sort((x,y)=>x.t-y.t).map(x=>x.y+': '+x.n+' — '+dm(x.t)+(x.t<today()?' (ПРОСРОЧЕНО)':'')).join('\n')}
 function schedOld(){return S.briefs.flatMap(b=>(b.people||[]).map(p=>({n:p.name,b:b.name,t:addd(p.last,b.days)}))).sort((x,y)=>x.t-y.t).map(x=>x.n+' — '+x.b+' — '+dm(x.t)).join('\n')}
 function pdue(){const L=[];[...S.briefs,...S.journals].forEach(b=>(b.people||[]).forEach(p=>{const d=ndays(p.last,b.days);if(d<=KINDS.briefs.soon)L.push({p,b,d})}));return L.sort((x,y)=>x.d-y.d)}
-function dueBlock(){const L=pdue();if(!L.length)return '';return `<h2>🔔 Подходят сроки (${L.length})</h2>${L.slice(0,8).map(x=>`<div class="row ${x.d<0?'bad':'warn'}" data-a="open" data-k="${S.journals.includes(x.b)?'journals':'briefs'}" data-i="${x.b.id}" style="cursor:pointer"><div class="m"><b>${esc(x.p.name)}</b><small>${esc(x.b.name)}</small></div><div class="r"><span class="tag">${x.d<0?'просрочено '+(-x.d)+' дн.':x.d==0?'сегодня':'через '+x.d+' дн.'}</span></div></div>`).join('')}${L.length>8?`<small>…и ещё ${L.length-8}</small>`:''}`}
+function dueBlock(){const L=pdue();if(!L.length)return '';return `<h2>🔔 Подходят сроки (${L.length})</h2>${L.slice(0,8).map(x=>`<div class="row ${x.d<0?'bad':'warn'}" data-a="open" data-k="${S.journals.includes(x.b)?'journals':'briefs'}" data-i="${esc(x.b.id)}" style="cursor:pointer"><div class="m"><b>${esc(x.p.name)}</b><small>${esc(x.b.name)}</small></div><div class="r"><span class="tag">${x.d<0?'просрочено '+(-x.d)+' дн.':x.d==0?'сегодня':'через '+x.d+' дн.'}</span></div></div>`).join('')}${L.length>8?`<small>…и ещё ${L.length-8}</small>`:''}`}
 const MN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],MS=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'],WD=['вс','пн','вт','ср','чт','пт','сб'];
-const K={'В':{t:'Выходной',bg:'#ffffff',tx:'#333333'},'О':{t:'Отпуск',bg:'#ff9f1c',tx:'#222222'},'Б':{t:'Больничный',bg:'#a9afb6',tx:'#222222'},'ДП':{t:'День прибытия',bg:'#8fd0ff',tx:'#102a43'},'Ч':{t:'Свои часы',bg:'#fff3b0',tx:'#222222'},'1/8':{t:'Дневная смена 8 ч',bg:'#ffd426',tx:'#222222'},'1/11':{t:'Дневная смена 11 ч',bg:'#ffd426',tx:'#222222'},'2/11':{t:'Ночная смена',bg:'#4cd964',tx:'#222222'}};
-const HRS={'1/8':8,'1/11':11,'2/11':11};
+const K={'В':{t:'Выходной',bg:'#ffffff',tx:'#333333'},'О':{t:'Отпуск',bg:'#ff9f1c',tx:'#222222'},'Б':{t:'Больничный',bg:'#a9afb6',tx:'#222222'},'ДП':{t:'День прибытия',bg:'#8fd0ff',tx:'#102a43'},'1/8':{t:'Дневная смена 8 ч',bg:'#ffd426',tx:'#222222'},'1/11':{t:'Дневная смена 11 ч',bg:'#ffd426',tx:'#222222'},'1/Ч':{t:'Дневная смена, свои часы',bg:'#ffd426',tx:'#222222'},'2/11':{t:'Ночная смена',bg:'#4cd964',tx:'#222222'},'2/Ч':{t:'Ночная смена, свои часы',bg:'#4cd964',tx:'#222222'}};
+const HRS={'1/8':8,'1/11':11,'2/11':11,'1/Ч':0,'2/Ч':0};
 function seedSch(){const y=new Date().getFullYear(),P=NM.map((n,i)=>({id:'p'+i,name:n})),C={},pat=['1/11','2/11','В','В'];
 P.forEach((p,i)=>{for(let d=0;d<366;d++){const t=new Date(y,0,1+d);if(t.getFullYear()!=y)break;C[p.id+'|'+iso(t)]=pat[(d+i)%4]}});
 for(let d=0;d<14;d++)C['p2|'+iso(new Date(y,7,3+d))]='О';
 return{people:P,cells:C}}
-function ensureSch(){if(!S.sch||!S.sch.people)S.sch=seedSch();ensureEx();S.tasks.forEach(t=>{if(t.scope=='day'||t.scope=='night'){t.scope='plan';t.date=iso(today())}});S.tasks.forEach((t,i)=>{if(t.ord==null)t.ord=i});for(const q in S.sch.cells){const v=S.sch.cells[q],c=typeof v=='string'?v:v.c,hm={'8':8,'1/9':9,'1/10':10}[c];if(hm){const n=typeof v=='string'?'':(v.n||'');S.sch.cells[q]={c:'Ч',n,h:(typeof v=='object'&&v.h!=null&&v.h!=='')?v.h:hm}}}}
+function ensureSch(){if(!S.sch||!S.sch.people)S.sch=seedSch();ensureEx();S.tasks.forEach(t=>{if(t.scope=='day'||t.scope=='night'){t.scope='plan';t.date=iso(today())}});S.tasks.forEach((t,i)=>{if(t.ord==null)t.ord=i});for(const q in S.sch.cells){const v=S.sch.cells[q],c=typeof v=='string'?v:v.c,hm={'8':8,'1/9':9,'1/10':10}[c];if(hm){const n=typeof v=='string'?'':(v.n||'');S.sch.cells[q]={c:'1/Ч',n,h:(typeof v=='object'&&v.h!=null&&v.h!=='')?v.h:hm}}else if(c=='Ч'){S.sch.cells[q]={c:'1/Ч',n:v.n||'',h:v.h}}}}
 function ensureEx(){if(S.exj)return;S.exj=1;const mk=(n,days,lt,names,f)=>({id:id(),name:n,days,last:ago(0),lt,people:names.map((x,y)=>({id:id(),name:x,last:ago(Math.round(days*(f+0.2*y)))}))});S.journals.push(mk('Журнал выдачи СИЗ',30,'people',NM,0.3),mk('Журнал учёта огнетушителей',30,'equip',['Огнетушитель ОП-5 № 1','Огнетушитель ОП-5 № 2','Огнетушитель ОУ-3 № 3'],0.4),mk('Журнал тренировок по ликвидации аварий',90,'people',NM,0.5))}
 const gc=(p,d)=>{const v=S.sch.cells[p+'|'+d];return v?(typeof v=='string'?{c:v,n:''}:v):{c:'',n:''}};
 function sc(p,d,c,n,h){const k=p+'|'+d,hh=(h===undefined||h===''||h===null||isNaN(h))?undefined:+h;if(!c&&!n)delete S.sch.cells[k];else S.sch.cells[k]=(n||hh!==undefined)?{c,n:n||'',h:hh}:c}
-function stat(p,y,m){const r={s:0,h:0,o:0,b:0,p:0,oh:0};for(let d=1,N=new Date(y,m+1,0).getDate();d<=N;d++){const c=gc(p,iso(new Date(y,m,d))),k=c.c,hv=(c.h!==undefined&&c.h!==null&&c.h!=='')?+c.h:null;if(k in HRS||k=='Ч'){r.s++;r.h+=hv!==null?hv:(HRS[k]||0)}else if(k=='О'){r.o++;r.oh+=hv!==null?hv:8}else if(k=='Б')r.b++;else if(k=='ДП')r.p++}r.hv=r.h+r.oh;return r}
+function stat(p,y,m){const r={s:0,h:0,o:0,b:0,p:0,oh:0};for(let d=1,N=new Date(y,m+1,0).getDate();d<=N;d++){const c=gc(p,iso(new Date(y,m,d))),k=c.c,hv=(c.h!==undefined&&c.h!==null&&c.h!=='')?+c.h:null;if(k in HRS){r.s++;r.h+=hv!==null?hv:(HRS[k]||0)}else if(k=='О'){r.o++;r.oh+=hv!==null?hv:8}else if(k=='Б')r.b++;else if(k=='ДП')r.p++}r.hv=r.h+r.oh;return r}
+function ctxt(c){return (c.c=='1/Ч'||c.c=='2/Ч')?c.c[0]+'/'+((c.h==null||c.h==='')?'–':c.h):c.c}
 const NORM=1972;
 function ystat(pid,y){let h=0;for(let m=0;m<12;m++)h+=stat(pid,y,m).hv;return{h,d:h-NORM}}
 function ytCell(pid,y){const r=ystat(pid,y),ok=r.d===0;return `<td style="padding:2px 6px;white-space:nowrap;min-width:80px;color:${ok?'var(--ok)':'var(--bad)'}"><b>${r.h} ч</b><br><small>${ok?'норма ✓':(r.d>0?'+':'')+r.d+' ч'}</small></td>`}
 function sheet(){const p=S.sch.people.find(x=>x.id==se.p);if(!p)return '';const c=gc(se.p,se.d),t=parse(se.d);
-return `<div class="sheet"><div class="top"><b>${esc(p.name)} · ${dm(t)} ${WD[t.getDay()]}</b><button class="p" data-a="sclose">Готово</button></div><div class="seg" style="flex-wrap:wrap;margin:6px 0">${Object.keys(K).map(k=>`<button data-a="scode" data-k="${k}" style="background:${K[k].bg};color:${K[k].tx};border:${c.c==k?'3px solid var(--ac)':'1px solid var(--ln)'}">${k}</button>`).join('')}<button data-a="scode" data-k="">Очистить</button></div><small style="color:var(--mu)">${c.c?K[c.c].t:'Не задано'}</small><div class="r" style="gap:8px"><input data-a="shr" type="number" step="0.5" min="0" max="24" placeholder="Часы" value="${c.h==null?'':c.h}" style="width:90px"><input data-a="scom" placeholder="Комментарий к смене" value="${esc(c.n)}"></div></div>`}
+return `<div class="sheet"><div class="top"><b>${esc(p.name)} · ${dm(t)} ${WD[t.getDay()]}</b><button class="p" data-a="sclose">Готово</button></div><div class="seg" style="flex-wrap:wrap;margin:6px 0">${Object.keys(K).map(k=>`<button data-a="scode" data-k="${k}" style="background:${K[k].bg};color:${K[k].tx};border:${c.c==k?'3px solid var(--ac)':'1px solid var(--ln)'}">${k}</button>`).join('')}<button data-a="scode" data-k="">Очистить</button></div><small style="color:var(--mu)">${c.c?K[c.c].t:'Не задано'}</small><div class="r" style="gap:8px"><input data-a="shr" type="number" step="0.5" min="0" max="24" placeholder="Часы" value="${esc(c.h==null?'':c.h)}" style="width:90px"><input data-a="scom" placeholder="Комментарий к смене" value="${esc(c.n)}"></div></div>`}
 function schedView(){const P=S.sch.people,y=sy,m=sm;
 let h=`<h2>📅 График сменности</h2><div class="seg"><button class="${sv=='m'?'on':''}" data-a="sview" data-k="m">Месяц</button><button class="${sv=='y'?'on':''}" data-a="sview" data-k="y">Год</button></div>`;
 if(sv=='m'){const N=new Date(y,m+1,0).getDate(),td=iso(today());let th='';
 for(let d=1;d<=N;d++){const dt=new Date(y,m,d),w=dt.getDay(),k=iso(dt);th+=`<th class="${w==0||w==6?'we':''}${k==td?' tdy':''}">${d}<br><small>${WD[w]}</small></th>`}
-const rows=P.map(p=>{let tds='';for(let d=1;d<=N;d++){const k=iso(new Date(y,m,d)),c=gc(p.id,k),o=K[c.c];tds+=`<td${k==td?' class="tdc"':''}><div class="sc" ${o?`style="background:${o.bg};color:${o.tx}"`:''} data-a="scell" data-i="${p.id}" data-k="${k}">${c.c=='Ч'?(c.h==null?'':c.h):c.c}${c.h!=null&&c.h!==''&&c.c!='Ч'?'<b class="hr">'+c.h+'</b>':''}${c.n?'<i>●</i>':''}</div></td>`}const s=stat(p.id,y,m);return `<tr><td class="sn"><input class="nm" data-a="sname" data-i="${p.id}" value="${esc(p.name)}"></td>${tds}<td style="padding:0 6px;white-space:nowrap">${s.s} см · ${s.hv} ч${s.p?' · ДП '+s.p:''}</td>${ytCell(p.id,y)}</tr>`}).join('');
+const rows=P.map(p=>{let tds='';for(let d=1;d<=N;d++){const k=iso(new Date(y,m,d)),c=gc(p.id,k),o=K[c.c];tds+=`<td${k==td?' class="tdc"':''}><div class="sc${ctxt(c).length>4?' sm':''}" ${o?`style="background:${o.bg};color:${o.tx}"`:''} data-a="scell" data-i="${esc(p.id)}" data-k="${k}">${esc(ctxt(c))}${c.h!=null&&c.h!==''&&c.c!='1/Ч'&&c.c!='2/Ч'?'<b class="hr">'+esc(c.h)+'</b>':''}${c.n?'<i>●</i>':''}</div></td>`}const s=stat(p.id,y,m);return `<tr><td class="sn"><input class="nm" data-a="sname" data-i="${esc(p.id)}" value="${esc(p.name)}"></td>${tds}<td style="padding:0 6px;white-space:nowrap">${s.s} см · ${s.hv} ч${s.p?' · ДП '+s.p:''}</td>${ytCell(p.id,y)}</tr>`}).join('');
 h+=`<div class="top" style="margin:8px 0"><button data-a="smprev">‹</button><b>${MN[m]} ${y}</b><button data-a="smnext">›</button></div>${pal()}<div class="sw"><table class="st"><thead><tr><th class="sn">Сотрудник</th>${th}<th>Итого</th><th>Год</th></tr></thead><tbody>${rows}</tbody></table></div><small style="color:var(--mu)">Колонка «Год»: часы за год с отпуском (1 день отпуска = 8 ч), норма 1972 ч. Зелёным отмечена выполненная норма, красным: не хватает часов или перебор.</small>`}
-else{const rows=P.map(p=>`<tr><td class="sn"><input class="nm" data-a="sname" data-i="${p.id}" value="${esc(p.name)}"></td>${MS.map((_,mm)=>{const s=stat(p.id,y,mm);return `<td data-a="sgo" data-k="${mm}" style="padding:3px 4px;min-width:46px;cursor:pointer"><b>${s.s}</b><br><small>${s.hv} ч${s.o?`<br>О ${s.o}`:''}${s.b?`<br>Б ${s.b}`:''}${s.p?`<br>ДП ${s.p}`:''}</small></td>`}).join('')}${ytCell(p.id,y)}</tr>`).join('');
+else{const rows=P.map(p=>`<tr><td class="sn"><input class="nm" data-a="sname" data-i="${esc(p.id)}" value="${esc(p.name)}"></td>${MS.map((_,mm)=>{const s=stat(p.id,y,mm);return `<td data-a="sgo" data-k="${mm}" style="padding:3px 4px;min-width:46px;cursor:pointer"><b>${s.s}</b><br><small>${s.hv} ч${s.o?`<br>О ${s.o}`:''}${s.b?`<br>Б ${s.b}`:''}${s.p?`<br>ДП ${s.p}`:''}</small></td>`}).join('')}${ytCell(p.id,y)}</tr>`).join('');
 h+=`<div class="top" style="margin:8px 0"><button data-a="syprev">‹</button><b>${y} год</b><button data-a="synext">›</button></div><div class="sw"><table class="st"><thead><tr><th class="sn">Сотрудник</th>${MS.map(x=>`<th>${x}</th>`).join('')}<th>Год</th></tr></thead><tbody>${rows}</tbody></table></div><small style="color:var(--mu)">В ячейке: число смен, часы, дни отпуска (О), больничного (Б) и прибытия (ДП). В колонке «Год» итог часов (отпускной день = 8 ч) и разница с нормой 1972 ч. Нажми на месяц, чтобы открыть его.</small>`}
 h+=`<div style="margin-top:8px">${Object.keys(K).map(k=>`<span style="display:inline-block;margin:2px 4px 2px 0;padding:2px 6px;border-radius:6px;border:1px solid var(--ln);background:${K[k].bg};color:${K[k].tx};font-size:12px"><b>${k}</b> ${K[k].t}</span>`).join('')}</div><div class="r" style="margin:8px 0;flex-wrap:wrap"><button data-a="sfill">Заполнить период</button><button data-a="sstaff">Состав</button><button data-a="sim">Импорт</button>${sv=='m'?`<button data-a="sclrm">${pend=='sclrm'?'Точно очистить '+MN[m]+'?':'Очистить месяц'}</button>`:''}</div>`;
-if(sfl)h+=`<div class="card"><b>Заполнить период</b><select id="sfp">${P.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}<option value="all">Все сотрудники</option></select><select id="sfc">${Object.keys(K).map(k=>`<option value="${k}">${k} — ${K[k].t}</option>`).join('')}<option value="">Очистить</option></select><small>С:</small><input id="sff" type="date" value="${iso(new Date(y,m,1))}"><small>По:</small><input id="sft" type="date" value="${iso(new Date(y,m,1))}"><button class="p" data-a="sapply">Применить</button></div>`;
-if(sstf)h+=`<div class="card"><b>Состав</b>${P.map(p=>`<div class="r" style="justify-content:space-between;margin:4px 0"><span>${esc(p.name)}</span><button data-a="spdel" data-i="${p.id}">${pend==p.id?'Удалить?':'✕'}</button></div>`).join('')}<input id="spn" placeholder="Фамилия И.О."><button class="p" data-a="spadd">+ Добавить сотрудника</button></div>`;
+if(sfl)h+=`<div class="card"><b>Заполнить период</b><select id="sfp">${P.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}<option value="all">Все сотрудники</option></select><select id="sfc">${Object.keys(K).map(k=>`<option value="${k}">${k} — ${K[k].t}</option>`).join('')}<option value="">Очистить</option></select><small>С:</small><input id="sff" type="date" value="${iso(new Date(y,m,1))}"><small>По:</small><input id="sft" type="date" value="${iso(new Date(y,m,1))}"><button class="p" data-a="sapply">Применить</button></div>`;
+if(sstf)h+=`<div class="card"><b>Состав</b>${P.map(p=>`<div class="r" style="justify-content:space-between;margin:4px 0"><span>${esc(p.name)}</span><button data-a="spdel" data-i="${esc(p.id)}">${pend==p.id?'Удалить?':'✕'}</button></div>`).join('')}<input id="spn" placeholder="Фамилия И.О."><button class="p" data-a="spadd">+ Добавить сотрудника</button></div>`;
 if(sim)h+=`<div class="card"><b>Загрузка графика из текста</b><small style="color:var(--mu)">Формат строки: Фамилия И.О. | ГГГГ-ММ | коды по дням через пробел (В О Б 8 1/11 2/11; прочерк «-» — не менять)</small><textarea id="sit" rows="6" placeholder="Иванов А. | 2026-11 | 1/11 2/11 В В ..."></textarea><button class="p" data-a="simp">Загрузить</button><small>${esc(simn)}</small></div>`;
 return h+(se?sheet()+'<div style="height:190px"></div>':'')}
 function pform(){return `<div class="card"><b>${pl()[0]}</b><input id="pn" placeholder="${pl()[1]}"><small>${pl()[2]}</small><input id="pd" type="date" value="${iso(today())}"><div class="r"><button class="p" data-a="psave">Добавить</button><button data-a="cancel">Отмена</button></div></div>`}
 function detail(){const b=CB();if(!b){cur=null;return listView(tab)}
 const P=[...(b.people||[])].sort((x,y)=>ndays(x.last,b.days)-ndays(y.last,b.days));
 return `<div class="top"><button data-a="back">‹ Назад</button>${S.journals.includes(b)&&!b.lt?'':`<button class="p" data-a="addp">+ ${b.lt=='equip'?'Оборудование':'Человек'}</button>`}</div><h2>${esc(b.name)}</h2><div class="card"><label class="dl">Название: <input data-a="rjn" value="${esc(b.name)}" style="width:100%"></label><label class="dl">Периодичность журнала: <select data-a="per">${perOpts(b)}</select></label>${S.journals.includes(b)?`<label class="dl">Что вести в журнале: <select data-a="lt">${ltOpts(b)}</select></label>`:''}<label class="dl">Предупреждать за: <select data-a="warn">${[7,14,21,30].map(n=>`<option value="${n}"${n==KINDS.briefs.soon?' selected':''}>${n} дн.</option>`).join('')}</select></label><small style="color:var(--mu)">${b.lt=='equip'?'Единиц':'Людей'}: ${P.length}. Сверху те, у кого срок раньше всех.</small><button data-a="bdel" style="margin-top:6px">${pend=='bdel'?'Точно удалить журнал?':'Удалить журнал'}</button></div>${adding=='p'?pform():''}${P.map(p=>prow(p,b)).join('')||'<p>'+(S.journals.includes(b)&&!b.lt?'Выбери выше, что вести в этом журнале: персонал или оборудование.':'Список пуст — добавь '+(b.lt=='equip'?'оборудование':'людей'))+'</p>'}${P.length?`<button data-a="all">${pend=='all'?'Точно всем сегодня?':'Провёл всем (сегодня)'}</button>`:''}`}
-function row(i,k){if(k=='briefs'||(k=='journals'&&i.lt))return brow(i,k);const s=stt(i,k);return `<div class="row ${k=='calibs'||k=='journals'?'pr ':''}${s}"><div class="m"><textarea class="nm" rows="1" data-a="rnm" data-k="${k}" data-i="${i.id}">${esc(i.name)}</textarea><small>${k=='journals'?`<select data-a="jper" data-i="${i.id}" style="width:auto;padding:3px 6px;margin:0">${jopts(i)}</select>`:k=='calibs'?`<select data-a="cper" data-i="${i.id}" style="width:auto;padding:3px 6px;margin:0">${copts(i)}</select>`:(FR[i.days]||'каждые '+i.days+' дн.')} ${k=='calibs'?`<label class="dl">Следующая поверка: <input type="date" data-a="cnext" data-i="${i.id}" value="${iso(nx(i))}"></label>`:' · след.: '+dm(nx(i))}</small></div><div class="r"><span class="tag">${lab(i)}</span>${k=='journals'?`<button data-a="open" data-k="journals" data-i="${i.id}" title="Список">📋</button>`:''}<button class="p" data-a="done" data-k="${k}" data-i="${i.id}" title="${KINDS[k].btn}">✓</button><button data-a="del" data-k="${k}" data-i="${i.id}">${pend==i.id?'Удалить?':'✕'}</button></div></div>`}
+function row(i,k){if(k=='briefs'||(k=='journals'&&i.lt))return brow(i,k);const s=stt(i,k);return `<div class="row ${k=='calibs'||k=='journals'?'pr ':''}${s}"><div class="m"><textarea class="nm" rows="1" data-a="rnm" data-k="${k}" data-i="${esc(i.id)}">${esc(i.name)}</textarea><small>${k=='journals'?`<select data-a="jper" data-i="${esc(i.id)}" style="width:auto;padding:3px 6px;margin:0">${jopts(i)}</select>`:k=='calibs'?`<select data-a="cper" data-i="${esc(i.id)}" style="width:auto;padding:3px 6px;margin:0">${copts(i)}</select>`:(FR[i.days]||'каждые '+i.days+' дн.')} ${k=='calibs'?`<label class="dl">Следующая поверка: <input type="date" data-a="cnext" data-i="${esc(i.id)}" value="${iso(nx(i))}"></label>`:' · след.: '+dm(nx(i))}</small></div><div class="r"><span class="tag">${lab(i)}</span>${k=='journals'?`<button data-a="open" data-k="journals" data-i="${esc(i.id)}" title="Список">📋</button>`:''}<button class="p" data-a="done" data-k="${k}" data-i="${esc(i.id)}" title="${KINDS[k].btn}">✓</button><button data-a="del" data-k="${k}" data-i="${esc(i.id)}">${pend==i.id?'Удалить?':'✕'}</button></div></div>`}
 function addForm(k){const K=KINDS[k];return `<div class="card"><b>Новая запись</b><input id="fn" placeholder="Название"><select id="fp">${K.p.map(p=>`<option value="${p[0]}">${p[1]}</option>`).join('')}</select>${k=='journals'?`<select id="flt"><option value="">Без списка</option><option value="people">Список персонала</option><option value="equip">Список оборудования</option></select>`:''}<small>Когда было в последний раз:</small><input id="fd" type="date" value="${iso(today())}"><div class="r"><button class="p" data-a="save" data-k="${k}">Добавить</button><button data-a="cancel">Отмена</button></div></div>`}
 function listView(k){const K=KINDS[k];const L=[...S[k]].sort((a,b)=>nx(a)-nx(b));
 return `<div class="top"><h2>${K.ic} ${K.t} (${L.length})</h2><button class="p" data-a="add" data-k="${k}">+ Добавить</button></div>${adding==k?addForm(k):''}${L.map(i=>row(i,k)).join('')||'<p>Пусто</p>'}<small style="color:var(--mu)">✓ — «${K.btn}»: срок считается заново от сегодняшней даты.</small>`}
@@ -211,23 +879,74 @@ const wk=A.filter(x=>x.k=='journals'&&x.days==7&&x.d<=1).length;
 if(wk>=3)h.push('Несколько недельных журналов выпадают на одни дни — разнеси их по дням недели.');
 h.push('Заполняй журналы сразу после обхода, а не в конце смены — меньше пропусков.');return h.slice(0,4)}
 function today_(){
-return `${whoBlock()}${tasksBlock()}${defBlock()}${dueSect()}
+return `${!recoveryActive()?'<div class="card hint"><b>Защитите доступ к записям</b><p>Создайте ключ восстановления на случай, если забудете пароль.</p><button class="full" data-a="settings-page" data-k="security">Настроить восстановление</button></div>':''}${S.demo?'<div class="card hint"><b>Демонстрационные записи</b><br><small>Проверь или замени условные данные перед работой.</small></div>':''}${whoBlock()}${tasksBlock()}${defBlock()}${dueSect()}
 
 ${tipsBlock()}`}
-function mvl(){const t=plMove&&S.tasks.find(x=>x.id==plMove);if(!t||t.scope!==scope)return '';return `<div class="card hint"><b>Перемещение:</b> ${esc(t.text)}<br><small>Нажми на другую задачу, чтобы поменяться с ней местами, или двигай кнопками.</small><div class="r" style="margin-top:6px;flex-wrap:wrap"><button data-a="pup">▲ Выше</button><button data-a="pdown">▼ Ниже</button><button data-a="pmv" data-i="${t.id}">Готово</button></div></div>`}
+function mvl(){const t=plMove&&S.tasks.find(x=>x.id==plMove);if(!t||t.scope!==scope)return '';return `<div class="card hint"><b>Перемещение:</b> ${esc(t.text)}<br><small>Нажми на другую задачу, чтобы поменяться с ней местами, или двигай кнопками.</small><div class="r" style="margin-top:6px;flex-wrap:wrap"><button data-a="pup">▲ Выше</button><button data-a="pdown">▼ Ниже</button><button data-a="pmv" data-i="${esc(t.id)}">Готово</button></div></div>`}
 function tasks_(){if(scope=='plan')return planView();const L=S.tasks.filter(t=>t.scope==scope);L.sort((a,b)=>(a.ord||0)-(b.ord||0));
 return `<div class="seg">${Object.keys(SC).map(k=>`<button class="${k==scope?'on':''}" data-a="scope" data-k="${k}">${SC[k]}</button>`).join('')}</div>
 <div class="card"><input id="tn" placeholder="Новая задача (${SC[scope]})">${scope=='def'?`<small>Устранить до:</small><input id="tdd" type="date" value="${iso(today())}">`:''}<button class="p" data-a="addtask">Добавить задачу</button></div>
-${L.length>1?'<small style="color:var(--mu)">Чтобы поменять порядок, зажми ≡ и перетащи задачу.</small>':''}${L.map(t=>`<div class="row ${t.done?'':'warn'}" style="border-left-color:${t.done?'var(--ok)':'var(--ln)'}" data-tid="${t.id}"><div class="dh">≡</div><div class="m ${t.done?'done':''}"><b>${esc(t.text)}</b>${t.due?`<small${dleft(t.due)<0&&!t.done?' style="color:var(--bad)"':''}>Устранить до ${dm(parse(t.due))}</small>`:''}</div><div class="r"><button data-a="tdone" data-i="${t.id}">${t.done?'☑':'☐'}</button><button data-a="tdel" data-i="${t.id}">✕</button></div></div>`).join('')||'<p>Задач нет</p>'}
+${L.length>1?'<small style="color:var(--mu)">Чтобы поменять порядок, зажми ≡ и перетащи задачу.</small>':''}${L.map(t=>`<div class="row ${t.done?'':'warn'}" style="border-left-color:${t.done?'var(--ok)':'var(--ln)'}" data-tid="${esc(t.id)}"><div class="dh">≡</div><div class="m ${t.done?'done':''}"><b>${esc(t.text)}</b>${t.due?`<small${dleft(t.due)<0&&!t.done?' style="color:var(--bad)"':''}>Устранить до ${dm(parse(t.due))}</small>`:''}</div><div class="r"><button data-a="tdone" data-i="${esc(t.id)}">${t.done?'☑':'☐'}</button><button data-a="tdel" data-i="${esc(t.id)}">✕</button></div></div>`).join('')||'<p>Задач нет</p>'}
 ${L.some(t=>t.done)?'<button data-a="clear">Убрать выполненные</button>':''}`}
-function more_(){return `${badgeCard()}<h2>💾 Резервная копия</h2><div class="card">${bkBanner()}<p><b>${bkInfo()}</b></p><p>Данные хранятся только на этом телефоне. Скопируй текст и сохрани в заметках; чтобы вернуть — вставь и нажми «Загрузить».</p><textarea id="bk" rows="6" placeholder="Здесь появится копия"></textarea><div class="r"><button data-a="exp">Копия</button><button data-a="sched">График</button><button class="p" data-a="imp">Загрузить</button></div><p>${esc(note)}</p></div>
-<h2>⚠️ Важно</h2><div class="card">Названия и периоды в примерах условные: поправь по локальным актам и графикам предприятия. Не вноси конфиденциальные данные.</div>
-<button data-a="reset">Сбросить на примеры</button>`}
-function render(){const T=[['today','🏠','Сегодня'],['journals','📒','Журналы'],['briefs','🦺','Инструкт.'],['calibs','🔧','Поверки'],['tasks','🗒️','Задачи'],['more','⚙️','Ещё']];
+const settingsInfo={
+ notifications:['🔔','Уведомления','Звук, вибрация, напоминания и число на иконке'],
+ appearance:['◐','Внешний вид','Тема и размер текста'],
+ security:['🔐','Пароль и защита','Смена пароля и ключ восстановления'],
+ backup:['💾','Резервная копия','Сохранение и восстановление записей'],
+ data:['▤','Управление данными','Сроки и демонстрационные примеры'],
+ about:['ⓘ','О приложении','Версия, конфиденциальность и помощь']
+};
+function settingsLink(k){const [ic,title,desc]=settingsInfo[k];return '<button class="setting-item" data-a="settings-page" data-k="'+k+'"><span class="setting-icon" aria-hidden="true">'+ic+'</span><span class="setting-copy"><strong>'+title+'</strong><small>'+(k==='security'&&!recoveryActive()?'Ключ восстановления не настроен':desc)+'</small></span><span class="setting-arrow" aria-hidden="true">›</span></button>'}
+function appearanceCard(){
+ const theme=['system','light','dark'].map((k,i)=>'<button data-a="theme" data-k="'+k+'" aria-pressed="'+(appearance.theme===k)+'">'+(appearance.theme===k?'✓  ':'')+['Как на телефоне','Светлая','Тёмная'][i]+'</button>').join('');
+ return '<div class="card settings-card"><h3>Тема приложения</h3><div class="choice-row">'+theme+'</div><p class="settings-notice">Выбор сохраняется после закрытия приложения.</p></div><div class="card settings-card"><h3>Размер текста</h3><div class="choice-row"><button data-a="text-size" data-k="normal" aria-pressed="'+!appearance.large+'">Обычный</button><button data-a="text-size" data-k="large" aria-pressed="'+appearance.large+'">Увеличенный</button></div><p>Пример: проверьте сроки инструктажей.</p></div>'
+}
+function backupCard(){return '<div class="card settings-card">'+bkBanner()+'<h3>Сохранить копию</h3><p>'+esc(bkInfo())+'</p><p>1. Создайте зашифрованную копию.</p><button class="p full" data-a="exp">Создать копию</button><p>2. Сохраните файл в отдельной папке.</p><button class="full" data-a="download">Сохранить файл</button><button class="full" data-a="share-backup">Поделиться / сохранить в «Файлы»</button><p id="bk-note-top" role="status">'+esc(note)+'</p></div><div class="card settings-card"><h3>Восстановить из файла</h3><p>Выберите сохранённый файл, затем при необходимости введите пароль или ключ, действовавший при создании копии.</p><label for="bk-file">Файл резервной копии</label><input id="bk-file" data-a="bkfile" type="file" accept=".json,.txt,application/json,text/plain"><label for="bk">Текст копии (заполняется автоматически)</label><textarea id="bk" rows="3" placeholder="Зашифрованная копия или старый JSON"></textarea><label>Пароль копии<input id="backup-password" type="password" maxlength="256" autocomplete="off"></label><label>Или ключ восстановления копии<input id="backup-recovery-code" type="password" maxlength="96" autocomplete="off" spellcheck="false"></label><button class="p full" data-a="imp">Проверить и восстановить</button><button class="full" data-a="recover">Восстановить предыдущие записи</button><p id="bk-note" role="status">'+esc(note)+'</p></div>'}
+function more_(){
+ if(!settingsInfo[settingsPage])return '<h2 class="settings-title">Настройки</h2><div class="settings-label">Приложение</div><div class="settings-list">'+settingsLink('notifications')+settingsLink('appearance')+'</div><div class="settings-label">Безопасность и данные</div><div class="settings-list">'+settingsLink('security')+settingsLink('backup')+settingsLink('data')+'</div><div class="settings-label">Информация</div><div class="settings-list">'+settingsLink('about')+'</div>';
+ const title=settingsInfo[settingsPage][1],head='<button class="back-link" data-a="settings-back">‹ Все настройки</button><h2 class="settings-title">'+title+'</h2>';
+ let body='';
+ if(settingsPage==='notifications')body=webOptionsCard();
+ if(settingsPage==='appearance')body=appearanceCard();
+ if(settingsPage==='security')body=securitySettings();
+ if(settingsPage==='backup')body=backupCard();
+ if(settingsPage==='data')body='<div class="card settings-card"><h3>Хранение на устройстве</h3><p>Браузер может удалить локальные данные при очистке сайта или нехватке памяти. Разрешите постоянное хранение, если оно доступно, и сохраняйте резервные копии.</p><button class="full" data-a="storage-persist">Запросить постоянное хранение</button></div><div class="card settings-card"><h3>Сроки инструктажей</h3><label>Предупреждать заранее<select data-a="warn">'+[1,3,7,14,30,60,90].concat([briefingWarning()]).filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>a-b).map(v=>'<option value="'+v+'"'+(v===briefingWarning()?' selected':'')+'>'+v+' дн.</option>').join('')+'</select></label><p>Отсчёт используется в списке сроков и уведомлениях.</p><button class="full" data-a="sched">Показать список сроков (открытый текст)</button><textarea id="bk" rows="3" readonly placeholder="Список появится после подтверждения"></textarea><p class="settings-notice">Список может содержать имена сотрудников.</p></div><div class="card settings-card"><h3>Демонстрационные записи</h3><p>Сброс заменяет текущие записи учебными примерами. Сначала сохраните резервную копию.</p><button class="full" data-a="reset">Сбросить на примеры</button><p id="bk-note" role="status">'+esc(note)+'</p></div>';
+ if(settingsPage==='about')body='<div class="card settings-card"><h3>Помощник Мастера</h3><p>Версия '+VERSION+' · PWA</p><p>Контроль инструктажей, журналов, поверок, задач и графиков.</p><p>После первого успешного открытия работает без интернета. Записи хранятся на устройстве в зашифрованном виде, без отправки на сервер.</p><p>Приложение не заменяет официальные журналы и корпоративные системы. Сроки и требования проверяйте по локальным актам предприятия. Не вносите конфиденциальные данные.</p></div><div class="card settings-card"><h3>Установка и обновление</h3><p id="update-state">'+(updateAvailable?'Доступно обновление. Сохраните записи и обновите приложение.':'Приложение проверяет обновления при подключении к интернету.')+'</p><button class="p full" data-a="install-web">Установить на телефон</button><button class="full" data-a="reload-web">Проверить обновления</button></div><div class="card settings-card"><h3>Как сохранить данные?</h3><p>Настройте ключ восстановления и регулярно сохраняйте резервную копию отдельно от телефона. Для переноса между устройствами используйте файл резервной копии, а не адрес сайта.</p><button class="full" data-a="settings-page" data-k="security">Пароль и защита</button><button class="full" data-a="settings-page" data-k="backup">Резервная копия</button></div>';
+ return head+body
+}
+function render(){if(!S){lockedView();return}const T=[['today','🏠','Сегодня'],['journals','📒','Журналы'],['briefs','🦺','Инструкт.'],['calibs','🔧','Поверки'],['tasks','🗒️','Задачи'],['more','⚙️','Ещё']];
 n.innerHTML=T.slice(0,5).concat([['sched','📅','График']]).map(t=>`<button class="${t[0]==tab?'on':''}" data-a="tab" data-k="${t[0]}"><span>${t[1]}</span>${t[2]}${bdg(t[0])}</button>`).join('');
-const sw0=document.querySelector('.sw'),sl0=sw0?sw0.scrollLeft:0;m.innerHTML=tab=='today'?today_():tab=='tasks'?tasks_():tab=='more'?'<h2>⚙️ Настройки</h2>'+more_():tab=='sched'?schedView():(tab=='briefs'||tab=='journals')&&cur?detail():listView(tab);const sw1=document.querySelector('.sw');if(sw1)sw1.scrollLeft=sl0;if(fToday&&tab=='sched'){const th=document.querySelector('.st .tdy');if(sw1&&th)sw1.scrollLeft=Math.max(0,th.offsetLeft-130);fToday=false}{const pin=document.getElementById('pin');if(pin)pin.focus()}sizeNm();appBadge()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,k=b.dataset.k,i=b.dataset.i;if(a=='pdate'||a=='per'||a=='warn'||a=='jper'||a=='cnext'||a=='scom'||a=='lt'||a=='cper'||a=='rnm'||a=='pname'||a=='sname'||a=='rjn'||a=='shr'||a=='bh'||a=='pin')return;
-if(a=='tab'){tab=k;adding=null;pend=null;cur=null;se=null;plEdit=null;plMove=null;if(k=='sched'){const t0=new Date();sy=t0.getFullYear();sm=t0.getMonth();sv='m';fToday=true}}
+const sw0=document.querySelector('.sw'),sl0=sw0?sw0.scrollLeft:0;m.innerHTML=tab=='today'?today_():tab=='tasks'?tasks_():tab=='more'?more_():tab=='sched'?schedView():(tab=='briefs'||tab=='journals')&&cur?detail():listView(tab);const sw1=document.querySelector('.sw');if(sw1)sw1.scrollLeft=sl0;if(fToday&&tab=='sched'){const th=document.querySelector('.st .tdy');if(sw1&&th)sw1.scrollLeft=Math.max(0,th.offsetLeft-130);fToday=false}{const pin=document.getElementById('pin');if(pin)pin.focus()}sizeNm();appBadge();for(const el of m.querySelectorAll('input:not([type]),input[type="text"],textarea')){if(!['bk','sit'].includes(el.id))el.maxLength=MAX_TEXT}const sitEl=document.getElementById('sit');if(sitEl)sitEl.maxLength=MAX_JSON;}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,k=b.dataset.k,i=b.dataset.i;
+if(a==='install-web'){showInstall();return}
+if(a==='reload-web'){void reloadWeb();return}
+if(!S){if(busy)return;if(a==='setup'||a==='unlock')void auth(a==='setup');else if(a==='forgot')showForgot();else if(a==='back-login')lockedView();else if(a==='reset-password')void recoverPassword();return}
+if(busy)return;
+if(a==='settings-page'||a==='settings-back'){
+ if(a==='settings-page'&&!settingsInfo[k])return;
+ tab='more';settingsPage=a==='settings-back'?'':k;note='';recoveryDraft='';recoveryMessage='';render();if(typeof window.scrollTo==='function')window.scrollTo(0,0);return
+}
+if(a==='theme'){if(['light','dark','system'].includes(k))changeAppearance(k,appearance.large);return}
+if(a==='text-size'){changeAppearance(appearance.theme,k==='large');return}
+if(a==='recovery-prepare'){prepareRecovery();return}
+if(a==='recovery-cancel'){recoveryDraft='';recoveryMessage='';render();return}
+if(a==='recovery-enable'){void enableRecovery();return}
+if(a==='lock'){void lock();return}
+if(a==='pwform'){const el=document.getElementById('pw-box');if(el)el.hidden=!el.hidden;return}
+if(a==='pwchange'){void passwordChange();return}
+if(a==='retry-save'){void save();return}
+if(a==='web-toggle'){webToggle(k);return}
+if(a==='web-permission'){void webPermission();return}
+if(a==='web-test'){armAudio();void deadlineSignal(0,0,readPrefs(),true);return}
+if(a==='calendar-export'){exportCalendar();return}
+if(a==='share-backup'){void shareBackup();return}
+if(a==='storage-persist'){void persistWebStorage();return}
+if(a==='legacy-delete'){if(!writeOK||sourceChanged){setNote('Сначала сохрани текущие записи');return}if(confirm('Убедись, что рабочие записи перенесены и резервная копия сохранена. Удалить незашифрованную копию старой версии?')){try{webStore.removeItem(LEGACY);render();setNote('Старая открытая копия удалена.')}catch(e){setNote('Не удалось удалить старую копию')}}return}
+if(a==='download'){downloadBackup();return}
+if(a==='recover'){void importBackup(true);return}
+if(a==='bkfile')return;
+if(a=='pdate'||a=='per'||a=='warn'||a=='jper'||a=='cnext'||a=='scom'||a=='lt'||a=='cper'||a=='rnm'||a=='pname'||a=='sname'||a=='rjn'||a=='shr'||a=='bh'||a=='pin')return;
+if(a=='tab'){settingsPage='';recoveryDraft='';recoveryMessage='';note='';tab=k;adding=null;pend=null;cur=null;se=null;plEdit=null;plMove=null;if(k=='sched'){const t0=new Date();sy=t0.getFullYear();sm=t0.getMonth();sv='m';fToday=true}}
 else if(a=='scope')scope=k;
 else if(a=='add')adding=k;else if(a=='cancel')adding=null;
 else if(a=='save'){const nm=fn.value.trim();if(!nm)return;S[k].push({id:id(),name:nm,days:+fp.value,last:fd.value||iso(today()),...(k=='journals'&&flt.value?{lt:flt.value,people:[]}:{})});adding=null;save()}
@@ -242,22 +961,22 @@ else if(a=='scell'){if(brush===null)se={p:i,d:k};else{const c=gc(i,k);sc(i,k,bru
 else if(a=='sclrm'){if(pend=='sclrm'){const ym='|'+sy+'-'+String(sm+1).padStart(2,'0')+'-';for(const q in S.sch.cells)if(q.includes(ym))delete S.sch.cells[q];pend=null;se=null;save()}else pend='sclrm'}
 else if(a=='sbrush'){brush=k===''?null:k;se=null}
 else if(a=='sclose')se=null;
-else if(a=='scode'){const c=gc(se.p,se.d);sc(se.p,se.d,k,c.n,k=='Ч'?c.h:undefined);save()}
+else if(a=='scode'){const c=gc(se.p,se.d);sc(se.p,se.d,k,c.n,(k=='1/Ч'||k=='2/Ч')?c.h:undefined);save()}
 else if(a=='sstaff')sstf=!sstf;
 else if(a=='sfill')sfl=!sfl;
 else if(a=='spadd'){const nm=spn.value.trim();if(!nm)return;S.sch.people.push({id:id(),name:nm});save()}
 else if(a=='spdel'){if(pend==i){S.sch.people=S.sch.people.filter(x=>x.id!=i);for(const q in S.sch.cells)if(q.startsWith(i+'|'))delete S.sch.cells[q];pend=null;save()}else pend=i}
 else if(a=='sapply'){const f=sff.value,t=sft.value,c=sfc.value,pp=sfp.value;if(!f||!t||t<f)return;const ps=pp=='all'?S.sch.people.map(x=>x.id):[pp];const d=parse(f),e=parse(t);let n=0;while(d<=e&&n<400){const key=iso(d);ps.forEach(q=>{const o=gc(q,key);sc(q,key,c,o.n)});d.setDate(d.getDate()+1);n++}save();sfl=false}
 else if(a=='sim')sim=!sim;
-else if(a=='simp'){let n=0,pc=0,bad=0;sit.value.split('\n').forEach(L=>{const q=L.split('|');if(q.length<3)return;const nm=q[0].trim(),ym=q[1].trim().match(/^(\d{4})-(\d{1,2})$/);if(!nm||!ym)return;let p=S.sch.people.find(x=>x.name.toLowerCase()==nm.toLowerCase());if(!p){p={id:id(),name:nm};S.sch.people.push(p);pc++}q[2].trim().split(/\s+/).forEach((tk,d)=>{if(!tk||tk=='-')return;if(!K[tk]){bad++;return}const dt=new Date(+ym[1],+ym[2]-1,d+1);if(dt.getMonth()!=+ym[2]-1)return;const key=iso(dt),o=gc(p.id,key);sc(p.id,key,tk,o.n);n++})});simn='Записано смен: '+n+(pc?'; новых сотрудников: '+pc:'')+(bad?'; не распознано: '+bad:'');save()}
+else if(a=='simp'){let n=0,pc=0,bad=0;if(sit.value.length>MAX_JSON){alert('Текст слишком большой');return}sit.value.split('\n').forEach(L=>{const q=L.split('|');if(q.length<3)return;const nm=q[0].trim(),ym=q[1].trim().match(/^(\d{4})-(\d{1,2})$/);if(!nm||nm.length>MAX_TEXT||!ym||+ym[1]<1900||+ym[2]<1||+ym[2]>12){bad++;return}let p=S.sch.people.find(x=>x.name.toLowerCase()==nm.toLowerCase());if(!p){p={id:id(),name:nm};S.sch.people.push(p);pc++}q[2].trim().split(/\s+/).forEach((tk,d)=>{if(!tk||tk=='-')return;let cd=tk,hh;const mq=tk.match(/^([12])\/(\d+(?:[.,]\d+)?)$/);if(!K[tk]&&mq){cd=mq[1]+'/Ч';hh=+mq[2].replace(',','.');if(!Number.isFinite(hh)||hh<0||hh>24){bad++;return}}else if(!K[tk]){bad++;return}const dt=new Date(+ym[1],+ym[2]-1,d+1);if(dt.getMonth()!=+ym[2]-1)return;const key=iso(dt),o=gc(p.id,key);sc(p.id,key,cd,o.n,hh);n++})});simn='Записано смен: '+n+(pc?'; новых сотрудников: '+pc:'')+(bad?'; не распознано: '+bad:'');save()}
 else if(a=='tlall')tlAll=!tlAll;
 else if(a=='dlall')dlAll=!dlAll;
-else if(a=='bgon'){if(typeof Notification!='undefined')Notification.requestPermission().then(()=>{appBadge();render()}).catch(()=>{});return}
+else if(a=='bgon')return
 else if(a=='pprev'||a=='pnext'){const d=parse(pld);d.setDate(d.getDate()+(a=='pnext'?1:-1));pld=iso(d);plEdit=null;plMove=null}
 else if(a=='ptoday')pld=iso(today());
 else if(a=='pslot'){plEdit=k;plTime=k}
 else if(a=='pcancel')plEdit=null;
-else if(a=='pup'||a=='pdown'){const x=S.tasks.find(q=>q.id==plMove);if(x){const L=S.tasks.filter(q=>q.scope==x.scope).sort((u,v)=>(u.ord||0)-(v.ord||0)),ix=L.indexOf(x),y=L[ix+(a=='pdown'?1:-1)];if(y){const oo=x.ord;x.ord=y.ord;y.ord=oo}}}
+else if(a=='pup'||a=='pdown'){const x=S.tasks.find(q=>q.id==plMove);if(x){const L=S.tasks.filter(q=>q.scope==x.scope).sort((u,v)=>(u.ord||0)-(v.ord||0)),ix=L.indexOf(x),y=L[ix+(a=='pdown'?1:-1)];if(y){const oo=x.ord;x.ord=y.ord;y.ord=oo;save()}}}
 else if(a=='pmv'){plMove=(plMove===i)?null:i;plEdit=null}
 else if(a=='pto'){const x=S.tasks.find(q=>q.id==plMove);if(x){x.time=k;x.ord=Date.now()}plMove=null;save()}
 else if(a=='pswap'){const x=S.tasks.find(q=>q.id==plMove),y=S.tasks.find(q=>q.id==i);if(x&&y){S.tasks.forEach((q,j)=>{if(q.ord==null)q.ord=j});const tt=x.time,oo=x.ord;x.time=y.time;x.ord=y.ord;y.time=tt;y.ord=oo}plMove=null;save()}
@@ -265,7 +984,7 @@ else if(a=='pday'){const x=S.tasks.find(q=>q.id==plMove);if(x){const d=parse(x.d
 else if(a=='pins'){const inp=document.getElementById('pin'),t=inp?inp.value.trim():'';if(!t)return;const mm=document.getElementById('pmm'),tm=k?k.slice(0,2)+':'+(mm?mm.value:'00'):'';S.tasks.push({id:id(),text:t,scope:'plan',done:false,date:pld,time:tm,ord:Date.now()});plEdit=k;save()}
 else if(a=='pall')plAll=!plAll;
 else if(a=='padd'){const t=ptx.value.trim();if(!t)return;S.tasks.push({id:id(),text:t,scope:'plan',done:false,date:pld,time:ptm.value,ord:Date.now()});plTime='';save()}
-else if(a=='pclear'){S.tasks=S.tasks.filter(t=>!(t.scope=='plan'&&t.date==pld&&t.done));save()}
+else if(a=='pclear'){if(!confirm('Удалить выполненные задачи за выбранный день?'))return;S.tasks=S.tasks.filter(t=>!(t.scope=='plan'&&t.date==pld&&t.done));save()}
 else if(a=='pmove'){const d=parse(pld);d.setDate(d.getDate()+1);const nd=iso(d);S.tasks.forEach(t=>{if(t.scope=='plan'&&t.date==pld&&!t.done)t.date=nd});save()}
 else if(a=='qdone'){const c=(S[k]||[]).find(y=>y.id==i),p=c&&(c.people||[]).find(y=>y.id==b.dataset.p);if(p){p.last=iso(today());save()}}
 else if(a=='hand'){const to=scope=='day'?'night':'day';let n=0;S.tasks.forEach(t=>{if(t.scope==scope&&!t.done){t.scope=to;n++}});S.hand={from:scope,to,t:Date.now(),note:hn.value.trim(),moved:n};save()}
@@ -280,14 +999,16 @@ else if(a=='all'){const b=CB();if(pend=='all'){b.people.forEach(p=>p.last=iso(to
 else if(a=='del'){if(pend==i){S[k]=S[k].filter(y=>y.id!=i);pend=null;save()}else pend=i}
 else if(a=='addtask'){const t=tn.value.trim();if(!t)return;S.tasks.push({id:id(),text:t,scope,done:false,ord:Date.now(),...(scope=='def'?{due:tdd.value||iso(today())}:{})});save()}
 else if(a=='tdone'){const t=S.tasks.find(y=>y.id==i);t.done=!t.done;save()}
-else if(a=='tdel'){S.tasks=S.tasks.filter(y=>y.id!=i);save()}
-else if(a=='clear'){S.tasks=S.tasks.filter(t=>!(t.scope==scope&&t.done));save()}
-else if(a=='sched'){render();bk.value=sched();bk.select();return}
-else if(a=='exp'){S.bk=iso(today());save();render();bk.value=JSON.stringify(S);bk.select();return}
-else if(a=='imp'){try{const d=JSON.parse(bk.value);if(!d.journals)throw 0;S=normJ(addPeople(d));ensureSch();KINDS.briefs.soon=S.warn||14;save();note='Данные загружены'}catch(x){note='Не удалось прочитать копию';render();return}}
-else if(a=='reset'){S=seed();ensureSch();KINDS.briefs.soon=14;save();note='Сброшено на примеры'}
+else if(a=='tdel'){if(!confirm('Удалить задачу?'))return;S.tasks=S.tasks.filter(y=>y.id!=i);save()}
+else if(a=='clear'){if(!confirm('Удалить выполненные задачи?'))return;S.tasks=S.tasks.filter(t=>!(t.scope==scope&&t.done));save()}
+else if(a=='sched'){if(!confirm('Сроки и имена будут показаны открытым текстом. Продолжить?'))return;document.getElementById('bk').value=sched();document.getElementById('bk').select();setNote('Открытый текст. Не пересылай конфиденциальные сведения.');return}
+else if(a=='exp'){void exportBackup();return}
+else if(a=='imp'){void importBackup();return}
+else if(a=='reset'){void resetSecure();return}
 if(!['tab','del','all','pdel','bdel','spdel','sclrm'].includes(a))pend=null;render()});
-document.addEventListener('change',e=>{const t=e.target,a=t.dataset&&t.dataset.a;if(!a)return;const b=CB();
+document.addEventListener('change',async e=>{const t=e.target,a=t.dataset&&t.dataset.a;if(!a||!S||busy)return;
+if(a==='bkfile'){const f=t.files&&t.files[0];if(!f)return;if(f.size>MAX_ENVELOPE){setNote('Файл слишком большой');t.value='';return}try{const box=document.getElementById('bk');if(box)box.value=await f.text();setNote('Файл прочитан. Нажмите «Проверить и восстановить».')}catch(e){setNote('Не удалось прочитать файл')}t.value='';return}
+const b=CB();
 if(a=='pdate'&&b&&t.value){const p=b.people.find(y=>y.id==t.dataset.i);if(p)p.last=t.value}
 else if(a=='per'&&b)b.days=+t.value;
 else if(a=='lt'&&b){b.lt=t.value||undefined;if(t.value&&!b.people)b.people=[]}
@@ -296,14 +1017,17 @@ else if(a=='jper'){const j=S.journals.find(y=>y.id==t.dataset.i);if(j)j.days=+t.
 else if(a=='cnext'&&t.value){const c=S.calibs.find(y=>y.id==t.dataset.i);if(c){c.last=iso(subd(t.value,c.days))}}
 else if(a=='warn'){S.warn=+t.value;KINDS.briefs.soon=S.warn}
 else if(a=='scom'){if(se){const c=gc(se.p,se.d);sc(se.p,se.d,c.c,t.value.trim(),c.h)}save();return}
-else if(a=='shr'){if(se){const c=gc(se.p,se.d);sc(se.p,se.d,c.c,c.n,t.value===''?undefined:+t.value)}save();return}
-else if(a=='bh'){bhv=t.value;return}
+else if(a=='shr'){if(t.value!==''&&(!Number.isFinite(+t.value)||+t.value<0||+t.value>24)){t.value='';alert('Часы должны быть от 0 до 24');return}if(se){const c=gc(se.p,se.d);sc(se.p,se.d,c.c,c.n,t.value===''?undefined:+t.value)}save();return}
+else if(a=='bh'){if(t.value!==''&&(!Number.isFinite(+t.value)||+t.value<0||+t.value>24)){t.value='';bhv='';alert('Часы должны быть от 0 до 24');return}bhv=t.value;return}
 else if(a=='rnm'){const c=(S[t.dataset.k]||[]).find(y=>y.id==t.dataset.i);if(c&&t.value.trim())c.name=t.value.trim();save();return}
 else if(a=='pname'){const p=b&&(b.people||[]).find(y=>y.id==t.dataset.i);if(p&&t.value.trim())p.name=t.value.trim();save();return}
 else if(a=='sname'){const p=S.sch.people.find(y=>y.id==t.dataset.i);if(p&&t.value.trim())p.name=t.value.trim();save();return}
 else if(a=='rjn'){if(b&&t.value.trim())b.name=t.value.trim();save();return}
 else return;save();render()});
-render();
+initSecurity();
+initPWA();
+if(typeof window.top!=='undefined'&&window.top===window.self&&cryptoReady())appBadge();
+
 </script>
 </body>
 </html>
